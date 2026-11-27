@@ -29,7 +29,6 @@
         <a href="#about" data-zh="个人简介">About</a>
         <a href="#research" data-zh="研究方向">Research</a>
         <a href="#publications" data-zh="学术论文">Publications</a>
-        <a href="#projects" data-zh="开源项目">Projects</a>
         <a href="#education" data-zh="教育经历">Education</a>
       </nav>
       <div class="preferences" hidden>
@@ -42,7 +41,7 @@
     <main id="main">
       <section id="about">
         <h2 data-zh="个人简介">About Me</h2>
-        <p data-zh="你好，我是顾天春，目前在西华大学攻读计算机科学与技术硕士学位。我关注并行算法与 CPU–GPU 异构计算，研究如何让聚类算法在不同硬件平台上高效运行。">Hello! I am Tianchun Gu, a master's student in Computer Science and Technology at Xihua University. My research focuses on parallel algorithms and CPU–GPU heterogeneous computing, with an emphasis on efficient clustering across hardware platforms.</p>
+        <p><span data-zh="你好，我是顾天春，目前在西华大学攻读计算机科学与技术硕士学位，师从">Hello! I am Tianchun Gu, a master's student in Computer Science and Technology at Xihua University, supervised by </span><a href="https://teacher.xhu.edu.cn/jsj/hgl/list.psp" data-zh="何冠霖博士">Dr. Guanlin He</a><span data-zh="。我关注并行算法与 CPU–GPU 异构计算，研究如何让聚类算法在不同硬件平台上高效运行。">. My research focuses on parallel algorithms and CPU–GPU heterogeneous computing, with an emphasis on efficient clustering across hardware platforms.</span></p>
         <p data-zh="我的研究涉及模糊 c 均值聚类与结构化超图聚类，使用 SYCL/oneAPI 和 CUDA 开展实现与性能优化。我希望通过算法设计和硬件特性之间的协同，构建高效、可移植的计算方法。">My work spans fuzzy c-means clustering and structural hypergraph clustering, using SYCL/oneAPI and CUDA for implementation and performance optimization. I am interested in connecting algorithm design with hardware characteristics to build efficient, portable computing methods.</p>
       </section>
 
@@ -72,7 +71,7 @@
             <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
             <p class="venue"><em>Future Generation Computer Systems</em>, 189, 108936, 2027.</p>
             <p class="paper-description" data-zh="面向 CPU 和 GPU 的高效、可移植模糊 c 均值聚类实现。">Efficient and portable fuzzy c-means clustering for CPUs and GPUs.</p>
-            <div class="paper-links"><a href="https://doi.org/10.1016/j.future.2026.108936">DOI</a><a href="https://github.com/TianchunGu/oneFCM" data-zh="代码">Code</a><span class="tag" data-zh="期刊论文">Journal article</span></div>
+            <div class="paper-links"><a href="https://doi.org/10.1016/j.future.2026.108936">DOI</a><a href="https://github.com/TianchunGu/oneFCM" data-zh="代码">Code</a><span class="tag" data-zh="期刊论文">Journal article</span><a class="tag rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" aria-label="CCF category C — official directory">CCF C</a></div>
           </div>
         </article>
         <article class="publication">
@@ -82,17 +81,9 @@
             <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
             <p class="venue"><em>IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)</em>, 2026.</p>
             <p class="paper-description" data-zh="通过并行联合计算，加速结构化超图聚类中的 LSBI 索引构建。">Parallel joint computation for accelerating LSBI construction in structural hypergraph clustering.</p>
-            <div class="paper-links"><span class="tag accepted" data-zh="已录用">Accepted</span></div>
+            <div class="paper-links"><a href="https://github.com/TianchunGu/Joint-PIOC" data-zh="代码">Code</a><span class="tag" data-zh="会议论文">Conference paper</span><a class="tag rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" aria-label="CCF category C — official directory">CCF C</a><span class="tag accepted" data-zh="已录用">Accepted</span></div>
           </div>
         </article>
-      </section>
-
-      <section id="projects">
-        <h2 data-zh="开源项目">Open Source</h2>
-        <div class="project">
-          <h3><a href="https://github.com/TianchunGu/oneFCM">oneFCM</a><span class="project-type">C++ / SYCL</span></h3>
-          <p data-zh="研究论文配套的模糊 c 均值聚类实现，使用 SYCL 和 oneAPI 支持 CPU 与 GPU。">The fuzzy c-means implementation accompanying my research paper, using SYCL and oneAPI to target CPUs and GPUs.</p>
-        </div>
       </section>
 
       <section id="education">
