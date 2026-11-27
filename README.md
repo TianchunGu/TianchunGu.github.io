@@ -20,7 +20,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - `assets/style.css`：配色、字体、布局、移动端与打印样式。
 - `assets/main.js`：中英文切换与主题偏好。English / 中文在页面顶部的固定工具栏中并列显示，滚动及短窗口中仍可见，当前语言通过高亮和 `aria-pressed` 标识；每次打开或刷新页面默认英文，语言选择仅对本次页面访问有效，主题偏好仍保存在本地。
 - `assets/analytics.js`：生产域名限制与 Vercount 计数脚本加载。
-- `assets/favicon.svg`：浏览器标签图标。
+- `favicon.ico`、`assets/favicon-32.png`：浏览器标签图标，均由同一张绿色头像生成；ICO 内含 16、32、48 像素版本。`assets/apple-touch-icon.png` 为 180 像素的 Apple 收藏/主屏幕图标。替换头像时同步重新生成，HTML 图标 URL 的版本参数用于更新缓存。
 - `assets/avatar.jpg`：用户指定的绿色卡通头像，直接复制自本机原图，页面以圆形展示。替换此文件即可更新头像。
 - 公开邮箱为 `tianchungu2001@gmail.com`，在 `index.html` 中同时维护显示文本与 `mailto:` 链接。
 
