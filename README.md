@@ -32,6 +32,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - ISPA / Joint-PIOC：<https://github.com/TianchunGu/Joint-PIOC>，与当前稿件脚注及公开仓库标题核对一致。
 - 导师何冠霖：使用[西华大学教师主页](https://teacher.xhu.edu.cn/jsj/hgl/list.psp)，英文称谓为 Dr. Guanlin He。
 - 评级使用 [CCF 官方目录](https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/)中“计算机体系结构/并行与分布计算/存储系统”分类：FGCS 为 C 类期刊，ISPA 为 C 类会议，核验日期为 2026-11-27。页面的 CCF C 标签直接链接该目录。
+- FGCS 另展示 `CAS Zone 2 (2025)`（中文为“中科院2区（2025）”）与 `JCR Q1 (2025)`。中科院分区指计算机科学大类，采用 2025 年分区；[武汉大学图书馆期刊指南](https://topj.lib.whu.edu.cn/show.asp?cat=zk&id=3311)列出大类与小类均为 2 区，[2025 年分区公开记录](https://www.booksci.cn/journal/55132.htm)提供版本日期交叉核对。JCR Q1 采用 [Comillas 大学 IIT 期刊记录](https://www.iit.comillas.edu/publicacion/info_revista/en/708/future-generation-computer-systems)中的 JCR-JIF 2025 年度数据（不是 2025 年发布版本），学科为 Computer Science, Theory & Methods。核验日期为 2026-11-27；本次依据公开机构查询与交叉记录，未直接登录中科院分区表或 Clarivate 订阅数据库。
 
 ## GitHub Pages
 
