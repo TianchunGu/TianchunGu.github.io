@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tianchun Gu (顾天春), master's student at Xihua University. Research in parallel algorithms, CPU–GPU heterogeneous computing, and clustering.">
+  <meta name="color-scheme" content="light dark">
+  <title>Tianchun Gu (顾天春) | Xihua University</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <aside class="profile" aria-label="Profile">
+      <div class="portrait" aria-hidden="true">TG</div>
+      <h1>Tianchun Gu <span class="chinese-name">顾天春</span></h1>
+      <p class="role" data-zh="计算机科学与技术 · 硕士研究生">Master’s Student in Computer Science</p>
+      <p class="affiliation"><a href="https://www.xhu.edu.cn/" data-zh="西华大学">Xihua University</a></p>
+      <p class="location" data-zh="中国 · 成都">Chengdu, China</p>
+      <div class="profile-links">
+        <a href="https://github.com/TianchunGu">GitHub</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://orcid.org/0009-0008-1207-9840">ORCID</a>
+      </div>
+      <nav class="section-nav" aria-label="Sections">
+        <a href="#about" data-zh="个人简介">About</a>
+        <a href="#research" data-zh="研究方向">Research</a>
+        <a href="#publications" data-zh="学术论文">Publications</a>
+        <a href="#projects" data-zh="开源项目">Projects</a>
+        <a href="#education" data-zh="教育经历">Education</a>
+      </nav>
+      <div class="preferences" hidden>
+        <button id="language" type="button" aria-label="切换为中文">中文</button>
+        <span aria-hidden="true">·</span>
+        <button id="theme" type="button" aria-label="Switch color theme">Dark mode</button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section id="about">
+        <h2 data-zh="个人简介">About Me</h2>
+        <p data-zh="你好，我是顾天春，目前在西华大学攻读计算机科学与技术硕士学位。我关注并行算法与 CPU–GPU 异构计算，研究如何让聚类算法在不同硬件平台上高效运行。">Hello! I am Tianchun Gu, a master's student in Computer Science and Technology at Xihua University. My research focuses on parallel algorithms and CPU–GPU heterogeneous computing, with an emphasis on efficient clustering across hardware platforms.</p>
+        <p data-zh="我的研究涉及模糊 c 均值聚类与结构化超图聚类，使用 SYCL/oneAPI 和 CUDA 开展实现与性能优化。我希望通过算法设计和硬件特性之间的协同，构建高效、可移植的计算方法。">My work spans fuzzy c-means clustering and structural hypergraph clustering, using SYCL/oneAPI and CUDA for implementation and performance optimization. I am interested in connecting algorithm design with hardware characteristics to build efficient, portable computing methods.</p>
+      </section>
+
+      <section id="news">
+        <h2 data-zh="近期动态">News</h2>
+        <ul class="news-list">
+          <li><time datetime="2026-11">Nov. 2026</time><span data-zh="oneFCM 已获 Future Generation Computer Systems 录用，现已有正式出版书目信息（2027 年第 189 卷）。">oneFCM has been accepted by <em>Future Generation Computer Systems</em>, with publication details assigned to Volume 189 (2027).</span></li>
+          <li><time datetime="2026-11">Nov. 2026</time><span data-zh="关于并行 LSBI 构建的论文已获 IEEE ISPA 2026 录用。">Our paper on parallel LSBI construction has been accepted by <em>IEEE ISPA 2026</em>.</span></li>
+        </ul>
+      </section>
+
+      <section id="research">
+        <h2 data-zh="研究方向">Research Interests</h2>
+        <ul class="research-list">
+          <li><strong data-zh="并行与异构计算">Parallel &amp; heterogeneous computing</strong><span data-zh="CPU–GPU 协同、性能分析与优化、可移植实现。">CPU–GPU computing, performance analysis and optimization, portable implementations.</span></li>
+          <li><strong data-zh="可扩展聚类算法">Scalable clustering algorithms</strong><span data-zh="模糊 c 均值聚类、结构化超图聚类与并行索引构建。">Fuzzy c-means, structural hypergraph clustering, and parallel index construction.</span></li>
+        </ul>
+        <p class="keywords">SYCL / oneAPI <span>·</span> CUDA <span>·</span> C++ <span>·</span> CPU–GPU</p>
+      </section>
+
+      <section id="publications">
+        <h2 data-zh="学术论文">Publications</h2>
+        <article class="publication">
+          <div class="venue-mark">FGCS <span>2027</span></div>
+          <div class="publication-body">
+            <h3><a href="https://doi.org/10.1016/j.future.2026.108936">oneFCM: An efficient and portable SYCL/oneAPI implementation of fuzzy c-means clustering</a></h3>
+            <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
+            <p class="venue"><em>Future Generation Computer Systems</em>, 189, 108936, 2027.</p>
+            <p class="paper-description" data-zh="面向 CPU 和 GPU 的高效、可移植模糊 c 均值聚类实现。">Efficient and portable fuzzy c-means clustering for CPUs and GPUs.</p>
+            <div class="paper-links"><a href="https://doi.org/10.1016/j.future.2026.108936">DOI</a><a href="https://github.com/TianchunGu/oneFCM" data-zh="代码">Code</a><span class="tag" data-zh="期刊论文">Journal article</span></div>
+          </div>
+        </article>
+        <article class="publication">
+          <div class="venue-mark">ISPA <span>2026</span></div>
+          <div class="publication-body">
+            <h3>Accelerating LSBI Construction with Parallel Joint Computation for Structural Hypergraph Clustering</h3>
+            <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
+            <p class="venue"><em>IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)</em>, 2026.</p>
+            <p class="paper-description" data-zh="通过并行联合计算，加速结构化超图聚类中的 LSBI 索引构建。">Parallel joint computation for accelerating LSBI construction in structural hypergraph clustering.</p>
+            <div class="paper-links"><span class="tag accepted" data-zh="已录用">Accepted</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="projects">
+        <h2 data-zh="开源项目">Open Source</h2>
+        <div class="project">
+          <h3><a href="https://github.com/TianchunGu/oneFCM">oneFCM</a><span class="project-type">C++ / SYCL</span></h3>
+          <p data-zh="研究论文配套的模糊 c 均值聚类实现，使用 SYCL 和 oneAPI 支持 CPU 与 GPU。">The fuzzy c-means implementation accompanying my research paper, using SYCL and oneAPI to target CPUs and GPUs.</p>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2 data-zh="教育经历">Education</h2>
+        <div class="education-row"><div><h3 data-zh="西华大学">Xihua University</h3><p data-zh="计算机科学与技术 · 硕士（在读）">Master’s in Computer Science and Technology</p></div><p class="education-date" data-zh="2024.09–2027.07（预计）">Sep. 2024–Jul. 2027 (expected)</p></div>
+        <div class="education-row"><div><h3 data-zh="西华大学">Xihua University</h3><p data-zh="计算机科学与技术 · 本科">Bachelor’s in Computer Science and Technology</p></div><p class="education-date">Sep. 2020–Jun. 2024</p></div>
+      </section>
+
+      <footer><span>© 2026 Tianchun Gu</span><a href="https://github.com/TianchunGu" data-zh="GitHub 上的研究与代码">Research &amp; code on GitHub</a></footer>
+    </main>
+  </div>
+</body>
+</html>
