@@ -27,7 +27,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ## 论文、导师与评级入口
 
-- 论文对应代码统一放在 Publications 的 Code 链接下，省去重复的独立 Open Source 栏目。
+- Publications 按标题、作者、书目信息、评级、资源入口依次展示；评级与可操作的 Paper / Code 链接分行，省去重复标题的简介与 Journal / Conference 类型标签。窄屏将会刊及年份移到正文上方，为长标题保留完整宽度。
+- 论文对应代码统一放在 Publications 的 Code 链接下，省去重复的独立 Open Source 栏目。Paper 指向 DOI 落地页，不表示直接提供 PDF；ISPA 尚未核实论文访问地址，仅展示 Code，并保留 Accepted 状态。
 - oneFCM：<https://github.com/TianchunGu/oneFCM>。
 - ISPA / Joint-PIOC：<https://github.com/TianchunGu/Joint-PIOC>，与当前稿件脚注及公开仓库标题核对一致。
 - 导师何冠霖：使用[西华大学教师主页](https://teacher.xhu.edu.cn/jsj/hgl/list.psp)，英文称谓为 Dr. Guanlin He。
