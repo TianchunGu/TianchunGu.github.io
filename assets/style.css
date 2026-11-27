@@ -78,3 +78,9 @@ footer { display: block; }
 .stats-provider, .stats-preview { font-size: 14px; }
 .stats-preview { flex-basis: 100%; }
 @media print { .site-stats { display: none; } }
+
+/* Keep both languages visible, with the current language clearly selected. */
+.preferences:not([hidden]) { flex-wrap: wrap; }
+.language-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; padding: 2px; gap: 2px; }
+.preferences .language-switch button { padding: 2px 8px; border-radius: 3px; line-height: 1.6; }
+.preferences .language-switch button[aria-pressed="true"] { background: var(--soft); color: var(--heading); font-weight: 600; }

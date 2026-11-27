@@ -33,7 +33,10 @@
         <a href="#education" data-zh="教育经历">Education</a>
       </nav>
       <div class="preferences" hidden>
-        <button id="language" type="button" aria-label="切换为中文">中文</button>
+        <div class="language-switch" role="group" aria-label="Language / 语言">
+          <button type="button" data-language="en" lang="en" aria-label="Read in English" aria-pressed="true">English</button>
+          <button type="button" data-language="zh" lang="zh-CN" aria-label="切换为中文" aria-pressed="false">中文</button>
+        </div>
         <span aria-hidden="true">·</span>
         <button id="theme" type="button" aria-label="Switch color theme">Dark mode</button>
       </div>
