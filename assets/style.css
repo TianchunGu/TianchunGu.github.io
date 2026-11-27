@@ -5,3 +5,6 @@
 @media(max-width:680px){html{scroll-padding-top:20px}.page{display:block;padding:34px 23px 24px;max-width:650px}.profile{position:static;margin-bottom:37px}.portrait{width:100px;height:100px;font-size:36px;margin-bottom:17px}.profile h1{font-size:29px;margin-bottom:12px}.chinese-name{display:inline-block;font-size:21px;margin:0 0 0 10px;letter-spacing:1px}.role{margin-bottom:2px}.section-nav{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin-top:20px;padding-top:17px}.preferences{margin-top:12px}section{margin-bottom:31px}h2{font-size:24px}.publication{grid-template-columns:52px minmax(0,1fr);gap:14px}.venue-mark{font-size:15px}.news-list li{grid-template-columns:76px 1fr;gap:8px}.keywords span{padding:0 5px}footer{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.page{display:block;padding:0}.profile{position:static;text-align:left;margin-bottom:25px}.portrait,.section-nav,.preferences{display:none!important}.chinese-name{display:inline;margin-left:12px}.profile-links{justify-content:start}a{color:inherit}section,.publication{break-inside:avoid}footer{margin-top:20px}}
+
+/* Profile image and public contact address. */
+img.portrait{display:block;object-fit:cover}.email{font-size:14px;overflow-wrap:anywhere;margin:0 0 15px}
