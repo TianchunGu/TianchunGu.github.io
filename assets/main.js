@@ -44,5 +44,5 @@
   systemTheme.addEventListener('change', () => { if (!preferredTheme) applyTheme(); });
   applyTheme();
   applyLanguage();
-  document.querySelector('.preferences').hidden = false;
+  [...languageButtons, themeButton].forEach(button => { button.disabled = false; });
 })();

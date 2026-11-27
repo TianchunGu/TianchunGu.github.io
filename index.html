@@ -7,12 +7,20 @@
   <meta name="color-scheme" content="light dark">
   <title>Tianchun Gu (顾天春) | Xihua University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/main.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261127-toolbar">
+  <script src="assets/main.js?v=20261127-toolbar" defer></script>
   <script src="assets/analytics.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <header class="preferences site-toolbar" aria-label="Display settings">
+    <div class="language-switch" role="group" aria-label="Language / 语言">
+      <button type="button" disabled data-language="en" lang="en" aria-label="Read in English" aria-pressed="true">English</button>
+      <button type="button" disabled data-language="zh" lang="zh-CN" aria-label="切换为中文" aria-pressed="false">中文</button>
+    </div>
+    <span aria-hidden="true">·</span>
+    <button id="theme" type="button" disabled aria-label="Switch color theme">Dark mode</button>
+  </header>
   <div class="page">
     <aside class="profile" aria-label="Profile">
       <img class="portrait" src="assets/avatar.jpg" alt="Tianchun Gu’s avatar" width="138" height="138">
@@ -32,14 +40,7 @@
         <a href="#publications" data-zh="学术论文">Publications</a>
         <a href="#education" data-zh="教育经历">Education</a>
       </nav>
-      <div class="preferences" hidden>
-        <div class="language-switch" role="group" aria-label="Language / 语言">
-          <button type="button" data-language="en" lang="en" aria-label="Read in English" aria-pressed="true">English</button>
-          <button type="button" data-language="zh" lang="zh-CN" aria-label="切换为中文" aria-pressed="false">中文</button>
-        </div>
-        <span aria-hidden="true">·</span>
-        <button id="theme" type="button" aria-label="Switch color theme">Dark mode</button>
-      </div>
+
     </aside>
 
     <main id="main">

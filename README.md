@@ -18,7 +18,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 - `index.html`：简介、动态、论文和教育经历。英文为默认正文，`data-zh` 为中文译文；同时维护这两处。
 - `assets/style.css`：配色、字体、布局、移动端与打印样式。
-- `assets/main.js`：中英文切换与主题偏好。English / 中文并列显示，当前语言通过高亮和 `aria-pressed` 标识；每次打开或刷新页面默认英文，语言选择仅对本次页面访问有效，主题偏好仍保存在本地。
+- `assets/main.js`：中英文切换与主题偏好。English / 中文在页面顶部的固定工具栏中并列显示，滚动及短窗口中仍可见，当前语言通过高亮和 `aria-pressed` 标识；每次打开或刷新页面默认英文，语言选择仅对本次页面访问有效，主题偏好仍保存在本地。
 - `assets/analytics.js`：生产域名限制与 Vercount 计数脚本加载。
 - `assets/favicon.svg`：浏览器标签图标。
 - `assets/avatar.jpg`：用户指定的绿色卡通头像，直接复制自本机原图，页面以圆形展示。替换此文件即可更新头像。
