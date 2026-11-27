@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/main.js" defer></script>
+  <script src="assets/analytics.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,7 +104,15 @@
         <div class="education-row"><div><h3 data-zh="西华大学">Xihua University</h3><p data-zh="计算机科学与技术 · 本科">Bachelor’s in Computer Science and Technology</p></div><p class="education-date">Sep. 2020–Jun. 2024</p></div>
       </section>
 
-      <footer><span>© 2026 Tianchun Gu</span><a href="https://github.com/TianchunGu" data-zh="GitHub 上的研究与代码">Research &amp; code on GitHub</a></footer>
+      <footer>
+        <div class="footer-main"><span>© 2026 Tianchun Gu</span><a href="https://github.com/TianchunGu" data-zh="GitHub 上的研究与代码">Research &amp; code on GitHub</a></div>
+        <div class="site-stats" aria-label="Visitor statistics">
+          <span class="stat"><span data-zh="总浏览量">Views</span> <span id="vercount_value_site_pv">—</span></span>
+          <span class="stat"><span data-zh="访客数">Visitors</span> <span id="vercount_value_site_uv">—</span></span>
+          <a class="stats-provider" href="https://www.vercount.one/" data-zh="统计：Vercount">Stats by Vercount</a>
+          <span id="stats-preview" class="stats-preview" data-zh="上线后开始统计" hidden>Counting starts after launch</span>
+        </div>
+      </footer>
     </main>
   </div>
 </body>

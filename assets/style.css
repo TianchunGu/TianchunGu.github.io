@@ -68,3 +68,13 @@ img.portrait{display:block;object-fit:cover}.email{font-size:14px;overflow-wrap:
   .venue-mark { display: flex; gap: 9px; align-items: baseline; width: fit-content; border-top: 0; margin: 0; padding: 0; text-align: left; font-size: 15px; }
   .venue-mark span { display: inline; }
 }
+
+/* Public counters stay secondary to the academic content. */
+footer { display: block; }
+.footer-main { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.site-stats { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-top: 9px; line-height: 1.6; }
+.stat { white-space: nowrap; }
+.stat > span:last-child { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.stats-provider, .stats-preview { font-size: 14px; }
+.stats-preview { flex-basis: 100%; }
+@media print { .site-stats { display: none; } }

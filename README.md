@@ -19,6 +19,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - `index.html`：简介、动态、论文和教育经历。英文为默认正文，`data-zh` 为中文译文；同时维护这两处。
 - `assets/style.css`：配色、字体、布局、移动端与打印样式。
 - `assets/main.js`：语言与主题偏好。
+- `assets/analytics.js`：生产域名限制与 Vercount 计数脚本加载。
 - `assets/favicon.svg`：浏览器标签图标。
 - `assets/avatar.jpg`：用户指定的绿色卡通头像，直接复制自本机原图，页面以圆形展示。替换此文件即可更新头像。
 - 公开邮箱为 `tianchungu2001@gmail.com`，在 `index.html` 中同时维护显示文本与 `mailto:` 链接。
@@ -34,6 +35,16 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - 导师何冠霖：使用[西华大学教师主页](https://teacher.xhu.edu.cn/jsj/hgl/list.psp)，英文称谓为 Dr. Guanlin He。
 - 评级使用 [CCF 官方目录](https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/)中“计算机体系结构/并行与分布计算/存储系统”分类：FGCS 为 C 类期刊，ISPA 为 C 类会议，核验日期为 2026-11-27。页面的 CCF C 标签直接链接该目录。
 - FGCS 另展示 `CAS Zone 2 (2025)`（中文为“中科院2区（2025）”）与 `JCR Q1 (2025)`。中科院分区指计算机科学大类，采用 2025 年分区；[武汉大学图书馆期刊指南](https://topj.lib.whu.edu.cn/show.asp?cat=zk&id=3311)列出大类与小类均为 2 区，[2025 年分区公开记录](https://www.booksci.cn/journal/55132.htm)提供版本日期交叉核对。JCR Q1 采用 [Comillas 大学 IIT 期刊记录](https://www.iit.comillas.edu/publicacion/info_revista/en/708/future-generation-computer-systems)中的 JCR-JIF 2025 年度数据（不是 2025 年发布版本），学科为 Computer Science, Theory & Methods。核验日期为 2026-11-27；本次依据公开机构查询与交叉记录，未直接登录中科院分区表或 Clarivate 订阅数据库。
+
+## 访问统计
+
+页脚接入 [Vercount](https://www.vercount.one/)，展示累计总浏览量（PV）与服务按浏览器去重的访客数（UV）。计数口径与官方脚本见[项目说明](https://github.com/EvanNotFound/vercount)。无需注册或提供密钥；本页只有累计计数，不包含来源、地域、访问时长等分析面板。
+
+- 仅在 HTTPS 的 `tianchungu.github.io` 域名启用；本地、文件预览及其他暂存域名不加载第三方脚本、不发计数请求，显示“上线后开始统计”。若改用自定义域名，需同步更新 `assets/analytics.js` 的 `productionHosts`。不同域名的计数不自动合并。
+- 浏览量随页面访问累计；访客数采用服务自己的浏览器去重口径，不代表真实人数。统计从接入后开始，不补造历史数据。
+- 生产访问会加载 `https://events.vercount.one/js` 并向其服务发送页面地址等统计请求，第三方可获得请求的 IP 等网络信息；当前官方客户端以第一方 Cookie 辅助去重，并缓存最近一次计数。页面不接入会话录像或表单采集。
+- 数据尚未返回或第三方不可用且无缓存时显示 `—`；官方客户端可能回退显示浏览器缓存的最近计数。屏蔽第三方脚本会造成少计，前端计数仅供参考。关闭 JavaScript 时正文正常显示，统计保持 `—`。
+- 本地验证使用拦截的模拟响应，覆盖显示、语言切换与失败情况，不向实际服务写入测试流量。正式站点尚未发布，真实上线计数需部署后检查。
 
 ## GitHub Pages
 
