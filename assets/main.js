@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  const languageSwitch = document.querySelector('.language-switch');
   const languageButtons = [...document.querySelectorAll('[data-language]')];
   const themeButton = document.querySelector('#theme');
   const themeLabel = themeButton.querySelector('.theme-label');
@@ -7,12 +8,36 @@
   const english = new Map(translations.map(node => [node, node.innerHTML]));
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Preferences remain usable without storage. */ } };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Each page load starts in English; language changes apply to this visit.
   let language = 'en';
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   let preferredTheme = read('homepage-theme');
   if (!['light', 'dark'].includes(preferredTheme)) preferredTheme = null;
+  let langTransitionTimer = null;
+  let themeIconTimer = null;
+  let themeFallbackTimer = null;
+
+  function updateLanguageSlider() {
+    if (!languageSwitch) return;
+    const activeButton = languageButtons.find(button => button.dataset.language === language);
+    if (!activeButton) return;
+    languageSwitch.style.setProperty('--slider-x', `${activeButton.offsetLeft}px`);
+    languageSwitch.style.setProperty('--slider-w', `${activeButton.offsetWidth}px`);
+    languageSwitch.style.setProperty('--slider-opacity', '1');
+  }
+
+  function triggerThemeIconAnimation() {
+    if (reducedMotion.matches) return;
+    themeButton.classList.remove('is-animating');
+    void themeButton.offsetWidth;
+    themeButton.classList.add('is-animating');
+    clearTimeout(themeIconTimer);
+    themeIconTimer = setTimeout(() => {
+      themeButton.classList.remove('is-animating');
+    }, 680);
+  }
 
   function updateThemeLabel() {
     const dark = root.dataset.theme === 'dark';
@@ -23,36 +48,116 @@
     themeButton.setAttribute('aria-label', ariaLabel);
   }
 
-  function applyLanguage() {
+  function commitLanguageText() {
     root.lang = language === 'zh' ? 'zh-CN' : 'en';
     translations.forEach(node => {
       if (language === 'zh') node.textContent = node.dataset.zh;
       else node.innerHTML = english.get(node);
     });
-    languageButtons.forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.language === language));
-    });
     updateThemeLabel();
   }
 
-  function applyTheme() {
+  function applyLanguage(animate = false) {
+    clearTimeout(langTransitionTimer);
+    languageButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    });
+    updateLanguageSlider();
+
+    if (!animate || reducedMotion.matches) {
+      root.classList.remove('is-lang-out', 'is-lang-enter');
+      commitLanguageText();
+      return;
+    }
+
+    // Phase 1: softly dissolve current content while slider starts gliding.
+    root.classList.remove('is-lang-enter');
+    root.classList.add('is-lang-out');
+
+    langTransitionTimer = setTimeout(() => {
+      // Phase 2: swap text while invisible (no layout jump), then glide in smoothly.
+      commitLanguageText();
+      root.classList.remove('is-lang-out');
+      root.classList.add('is-lang-enter');
+      void root.offsetWidth;
+      requestAnimationFrame(() => {
+        root.classList.remove('is-lang-enter');
+      });
+    }, 145);
+  }
+
+  function applyTheme(animateIcon = false) {
     root.dataset.theme = preferredTheme || (systemTheme.matches ? 'dark' : 'light');
     updateThemeLabel();
+    if (animateIcon) triggerThemeIconAnimation();
   }
 
   languageButtons.forEach(button => button.addEventListener('click', () => {
     if (language === button.dataset.language) return;
     language = button.dataset.language;
-    applyLanguage();
+    applyLanguage(true);
   }));
 
-  themeButton.addEventListener('click', () => {
-    preferredTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeButton.addEventListener('click', event => {
+    const isGoingDark = root.dataset.theme !== 'dark';
+    preferredTheme = isGoingDark ? 'dark' : 'light';
     save('homepage-theme', preferredTheme);
-    applyTheme();
+
+    const rect = themeButton.getBoundingClientRect();
+    const hasPointerCoords = event.clientX > 0 || event.clientY > 0;
+    const x = hasPointerCoords ? event.clientX : rect.left + rect.width / 2;
+    const y = hasPointerCoords ? event.clientY : rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    if (!reducedMotion.matches && typeof document.startViewTransition === 'function') {
+      root.classList.add('is-theme-vt');
+      if (!isGoingDark) root.classList.add('is-theme-shrink');
+      const transition = document.startViewTransition(() => {
+        applyTheme(isGoingDark);
+      });
+      transition.ready.then(() => {
+        const clipPath = [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${endRadius}px at ${x}px ${y}px)`
+        ];
+        document.documentElement.animate(
+          {
+            clipPath: isGoingDark ? clipPath : [...clipPath].reverse()
+          },
+          {
+            duration: 560,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'both',
+            pseudoElement: isGoingDark
+              ? '::view-transition-new(root)'
+              : '::view-transition-old(root)'
+          }
+        );
+      }).catch(() => {});
+      transition.finished.finally(() => {
+        root.classList.remove('is-theme-vt', 'is-theme-shrink');
+        if (!isGoingDark) triggerThemeIconAnimation();
+      });
+    } else {
+      if (!reducedMotion.matches) {
+        root.classList.add('theme-transitioning');
+        clearTimeout(themeFallbackTimer);
+        themeFallbackTimer = setTimeout(() => {
+          root.classList.remove('theme-transitioning');
+        }, 460);
+      }
+      applyTheme(true);
+    }
   });
 
-  systemTheme.addEventListener('change', () => { if (!preferredTheme) applyTheme(); });
+  systemTheme.addEventListener('change', () => { if (!preferredTheme) applyTheme(true); });
+  window.addEventListener('resize', updateLanguageSlider, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateLanguageSlider).catch(() => {});
+  }
 
   // BibTeX drawer & one-click copy.
   document.querySelectorAll('.bibtex-toggle').forEach(toggle => {
@@ -127,5 +232,8 @@
   applyLanguage();
   updateScrollSpy();
   [...languageButtons, themeButton].forEach(button => { button.disabled = false; });
-  requestAnimationFrame(() => root.classList.add('theme-ready'));
+  requestAnimationFrame(() => {
+    updateLanguageSlider();
+    requestAnimationFrame(() => root.classList.add('theme-ready'));
+  });
 })();

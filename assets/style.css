@@ -73,7 +73,82 @@ body {
 }
 
 html.theme-ready body {
-  transition: background-color 0.28s ease, color 0.28s ease;
+  transition: background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth page-wide Dark/Light ripple via View Transitions API */
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Dark -> Light: shrink the old dark layer back into the toggle button */
+:root.is-theme-shrink::view-transition-old(root) {
+  z-index: 9999;
+}
+
+:root.is-theme-shrink::view-transition-new(root) {
+  z-index: 1;
+}
+
+html.is-theme-vt body,
+html.is-theme-vt .toolbar-pill,
+html.is-theme-vt .language-slider {
+  transition: none !important;
+}
+
+/* Fallback smooth theme transition for browsers without View Transitions API */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Two-phase smooth dissolve & rise when switching EN / 中文 */
+.profile,
+main {
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-lang-out .profile,
+html.is-lang-out main {
+  opacity: 0;
+  transform: translateY(4px);
+  filter: blur(2px);
+  transition:
+    opacity 0.14s ease-in,
+    transform 0.14s ease-in,
+    filter 0.14s ease-in;
+}
+
+html.is-lang-enter .profile,
+html.is-lang-enter main {
+  opacity: 0;
+  transform: translateY(-4px);
+  filter: blur(2px);
+  transition: none;
 }
 
 a {
@@ -193,12 +268,38 @@ p { margin-bottom: 14px; }
 }
 
 .language-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 1px;
+  padding: 2px;
   border-radius: 999px;
   background: var(--tag);
+}
+
+.language-slider {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: var(--slider-w, 0px);
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm), 0 1px 3px rgba(15, 23, 42, 0.06);
+  transform: translate3d(var(--slider-x, 0px), 0, 0);
+  opacity: var(--slider-opacity, 0);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+}
+
+html.theme-ready .language-slider {
+  transition:
+    transform 0.42s cubic-bezier(0.32, 1.18, 0.42, 1),
+    width 0.42s cubic-bezier(0.32, 1.18, 0.42, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.2s ease;
 }
 
 .toolbar-pill button {
@@ -207,11 +308,15 @@ p { margin-bottom: 14px; }
   color: var(--muted);
   cursor: pointer;
   border-radius: 999px;
-  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, transform 0.16s ease;
 }
 
 .toolbar-pill button:hover:not(:disabled) {
   color: var(--heading);
+}
+
+.toolbar-pill button:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .toolbar-pill button:disabled {
@@ -220,15 +325,16 @@ p { margin-bottom: 14px; }
 }
 
 .language-switch button {
-  padding: 4px 10px;
+  position: relative;
+  z-index: 1;
+  padding: 4px 11px;
   font-weight: 500;
 }
 
 .language-switch button[aria-pressed="true"] {
-  background: var(--bg);
+  background: transparent;
   color: var(--heading);
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  text-shadow: 0 0 0.25px currentColor;
 }
 
 .toolbar-divider {
@@ -252,19 +358,30 @@ p { margin-bottom: 14px; }
 
 .theme-icon-wrap {
   position: relative;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .theme-icon-wrap svg {
   position: absolute;
   inset: 0;
   margin: auto;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  transform-origin: center;
+  transition:
+    transform 0.52s cubic-bezier(0.34, 1.48, 0.64, 1),
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-icon-wrap .sun-core,
+.theme-icon-wrap .sun-rays,
+.theme-icon-wrap .moon-body,
+.theme-icon-wrap .moon-star {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* Light mode shows Moon (switch to dark); Dark mode shows Sun (switch to light) */
@@ -274,22 +391,123 @@ p { margin-bottom: 14px; }
 }
 :root:not([data-theme="dark"]) .theme-toggle .icon-sun {
   opacity: 0;
-  transform: rotate(90deg) scale(0.45);
+  transform: rotate(80deg) scale(0.4);
 }
 :root:not([data-theme="dark"]) .theme-toggle:hover:not(:disabled) .icon-moon {
-  transform: rotate(-16deg) scale(1.08);
+  transform: rotate(-14deg) scale(1.08);
 }
 
 :root[data-theme="dark"] .theme-toggle .icon-moon {
   opacity: 0;
-  transform: rotate(-90deg) scale(0.45);
+  transform: rotate(-80deg) scale(0.4);
 }
 :root[data-theme="dark"] .theme-toggle .icon-sun {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
 :root[data-theme="dark"] .theme-toggle:hover:not(:disabled) .icon-sun {
-  transform: rotate(24deg) scale(1.08);
+  transform: rotate(22deg) scale(1.08);
+}
+
+@keyframes sun-enter {
+  0% {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.42);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(12deg) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes sun-rays-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-25deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes moon-enter {
+  0% {
+    opacity: 0;
+    transform: rotate(75deg) scale(0.42);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes moon-star-twinkle {
+  0%, 35% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes theme-label-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle.is-animating .icon-sun {
+  animation: sun-enter 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root[data-theme="dark"] .theme-toggle.is-animating .sun-rays {
+  animation: sun-rays-bloom 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+:root:not([data-theme="dark"]) .theme-toggle.is-animating .icon-moon {
+  animation: moon-enter 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root:not([data-theme="dark"]) .theme-toggle.is-animating .moon-star-1 {
+  animation: moon-star-twinkle 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+:root:not([data-theme="dark"]) .theme-toggle.is-animating .moon-star-2 {
+  animation: moon-star-twinkle 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.theme-toggle .theme-label {
+  display: inline-block;
+  min-width: 34px;
+  text-align: left;
+}
+
+.theme-toggle.is-animating .theme-label {
+  animation: theme-label-swap 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Main grid layout */
@@ -978,7 +1196,10 @@ footer a:hover {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @media print {
