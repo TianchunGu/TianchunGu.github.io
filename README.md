@@ -26,6 +26,11 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 本页根据现有资料填写。oneFCM 引用采用正式 `CITATION.cff` 中的 DOI、卷号和文章编号，2027 为出版年份；ISPA 仅标记已录用，未添加未经核实的 DOI、全文链接、检索状态或性能数字。教育经历中硕士毕业时间明确标为预计。头像与公开邮箱按用户指定添加；简历及 Google Scholar 地址尚未提供，页面不生成占位链接。发布前可按公开展示需求调整内容。
 
+## 主题切换动效
+
+- 图标采用 [Theme Toggles / Within](https://toggles.dev/toggles/within) 的 SVG 与 CSS 变换参数，原作者 Alfie Jones，MIT 许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本站保留原本的目标主题图标语义（浅色显示月亮 / Dark，深色显示太阳 / Light）。
+- 单 SVG 的三个路径根据 `data-theme` 进行 500 ms 的可逆变换，无运行时动画库或外部 CDN。支持 View Transitions API 的浏览器保留 560 ms 页面圆形扩散，工具栏使用独立过渡图层；不支持该 API 时使用 CSS 配色过渡。重复点击中断旧页面扩散并改用 CSS 过渡；系统设置减少动态效果时不播放动效。
+
 ## 论文、导师与评级入口
 
 - Publications 按标题、作者、书目信息、评级、资源入口依次展示；评级与可操作的 Paper / Code 链接分行，省去重复标题的简介与 Journal / Conference 类型标签。窄屏将会刊及年份移到正文上方，为长标题保留完整宽度。

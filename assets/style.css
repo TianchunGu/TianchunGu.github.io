@@ -104,6 +104,25 @@ html.theme-ready body {
   z-index: 1;
 }
 
+/* Keep the toolbar's live new image above the page ripple in both directions. */
+html.is-theme-vt .toolbar-pill {
+  view-transition-name: theme-toolbar;
+}
+
+::view-transition-group(theme-toolbar) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-old(theme-toolbar) {
+  display: none;
+}
+
+::view-transition-new(theme-toolbar) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 html.is-theme-vt body,
 html.is-theme-vt .toolbar-pill,
 html.is-theme-vt .language-slider {
@@ -111,7 +130,7 @@ html.is-theme-vt .language-slider {
 }
 
 /* Fallback smooth theme transition for browsers without View Transitions API */
-html.theme-transitioning *,
+html.theme-transitioning *:not(.within-part),
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
   transition:
@@ -315,7 +334,7 @@ html.theme-ready .language-slider {
   color: var(--heading);
 }
 
-.toolbar-pill button:active:not(:disabled) {
+.toolbar-pill button:active:not(:disabled):not(.theme-toggle) {
   transform: scale(0.96);
 }
 
@@ -356,158 +375,59 @@ html.theme-ready .language-slider {
   background: var(--tag);
 }
 
+/* Theme Toggles / Within — Alfie Jones (MIT). Adapted to data-theme. */
 .theme-icon-wrap {
-  position: relative;
   width: 16px;
   height: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
+  flex: none;
 }
 
 .theme-icon-wrap svg {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  transform-origin: center;
-  transition:
-    transform 0.52s cubic-bezier(0.34, 1.48, 0.64, 1),
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
-.theme-icon-wrap .sun-core,
-.theme-icon-wrap .sun-rays,
-.theme-icon-wrap .moon-body,
-.theme-icon-wrap .moon-star {
-  transform-box: fill-box;
+.within-part {
+  transform-box: view-box;
   transform-origin: center;
 }
 
-/* Light mode shows Moon (switch to dark); Dark mode shows Sun (switch to light) */
-:root:not([data-theme="dark"]) .theme-toggle .icon-moon {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-}
-:root:not([data-theme="dark"]) .theme-toggle .icon-sun {
-  opacity: 0;
-  transform: rotate(80deg) scale(0.4);
-}
-:root:not([data-theme="dark"]) .theme-toggle:hover:not(:disabled) .icon-moon {
-  transform: rotate(-14deg) scale(1.08);
+.within-rays,
+.within-ring {
+  transform: scale(1);
 }
 
-:root[data-theme="dark"] .theme-toggle .icon-moon {
-  opacity: 0;
-  transform: rotate(-80deg) scale(0.4);
-}
-:root[data-theme="dark"] .theme-toggle .icon-sun {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-}
-:root[data-theme="dark"] .theme-toggle:hover:not(:disabled) .icon-sun {
-  transform: rotate(22deg) scale(1.08);
+.within-inner {
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-@keyframes sun-enter {
-  0% {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.42);
-  }
-  65% {
-    opacity: 1;
-    transform: rotate(12deg) scale(1.1);
-  }
-  100% {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
+/* The label and icon indicate the destination, not the active theme. */
+:root:not([data-theme="dark"]) .within-rays {
+  transform: scale(0.65);
 }
 
-@keyframes sun-rays-bloom {
-  0% {
-    opacity: 0;
-    transform: scale(0.45) rotate(-25deg);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.12) rotate(6deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
+:root:not([data-theme="dark"]) .within-ring {
+  transform: scale(1.5);
 }
 
-@keyframes moon-enter {
-  0% {
-    opacity: 0;
-    transform: rotate(75deg) scale(0.42);
-  }
-  65% {
-    opacity: 1;
-    transform: rotate(-12deg) scale(1.08);
-  }
-  100% {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
+:root:not([data-theme="dark"]) .within-inner {
+  transform: translate3d(3px, -3px, 0) scale(1.2);
 }
 
-@keyframes moon-star-twinkle {
-  0%, 35% {
-    opacity: 0;
-    transform: scale(0.2) rotate(-30deg);
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-ready .within-part {
+    transition: transform 500ms cubic-bezier(0, 0, 0, 1.25);
   }
-  75% {
-    opacity: 1;
-    transform: scale(1.25) rotate(8deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes theme-label-swap {
-  0% {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-:root[data-theme="dark"] .theme-toggle.is-animating .icon-sun {
-  animation: sun-enter 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-:root[data-theme="dark"] .theme-toggle.is-animating .sun-rays {
-  animation: sun-rays-bloom 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-}
-
-:root:not([data-theme="dark"]) .theme-toggle.is-animating .icon-moon {
-  animation: moon-enter 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-:root:not([data-theme="dark"]) .theme-toggle.is-animating .moon-star-1 {
-  animation: moon-star-twinkle 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-
-:root:not([data-theme="dark"]) .theme-toggle.is-animating .moon-star-2 {
-  animation: moon-star-twinkle 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 
 .theme-toggle .theme-label {
   display: inline-block;
   min-width: 34px;
   text-align: left;
-}
-
-.theme-toggle.is-animating .theme-label {
-  animation: theme-label-swap 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Main grid layout */

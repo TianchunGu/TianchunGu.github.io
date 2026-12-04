@@ -16,7 +16,7 @@
   let preferredTheme = read('homepage-theme');
   if (!['light', 'dark'].includes(preferredTheme)) preferredTheme = null;
   let langTransitionTimer = null;
-  let themeIconTimer = null;
+  let activeThemeTransition = null;
   let themeFallbackTimer = null;
 
   function updateLanguageSlider() {
@@ -26,17 +26,6 @@
     languageSwitch.style.setProperty('--slider-x', `${activeButton.offsetLeft}px`);
     languageSwitch.style.setProperty('--slider-w', `${activeButton.offsetWidth}px`);
     languageSwitch.style.setProperty('--slider-opacity', '1');
-  }
-
-  function triggerThemeIconAnimation() {
-    if (reducedMotion.matches) return;
-    themeButton.classList.remove('is-animating');
-    void themeButton.offsetWidth;
-    themeButton.classList.add('is-animating');
-    clearTimeout(themeIconTimer);
-    themeIconTimer = setTimeout(() => {
-      themeButton.classList.remove('is-animating');
-    }, 680);
   }
 
   function updateThemeLabel() {
@@ -86,10 +75,28 @@
     }, 145);
   }
 
-  function applyTheme(animateIcon = false) {
+  function applyTheme() {
     root.dataset.theme = preferredTheme || (systemTheme.matches ? 'dark' : 'light');
     updateThemeLabel();
-    if (animateIcon) triggerThemeIconAnimation();
+  }
+
+  function applyThemeFallback() {
+    clearTimeout(themeFallbackTimer);
+    if (!reducedMotion.matches) {
+      root.classList.add('theme-transitioning');
+      themeFallbackTimer = setTimeout(() => {
+        root.classList.remove('theme-transitioning');
+      }, 460);
+    } else {
+      root.classList.remove('theme-transitioning');
+    }
+    applyTheme();
+  }
+
+  function clearThemeTransition(transition) {
+    if (activeThemeTransition !== transition) return;
+    activeThemeTransition = null;
+    root.classList.remove('is-theme-vt', 'is-theme-shrink');
   }
 
   languageButtons.forEach(button => button.addEventListener('click', () => {
@@ -99,9 +106,26 @@
   }));
 
   themeButton.addEventListener('click', event => {
-    const isGoingDark = root.dataset.theme !== 'dark';
+    const isGoingDark = (preferredTheme || root.dataset.theme) !== 'dark';
     preferredTheme = isGoingDark ? 'dark' : 'light';
     save('homepage-theme', preferredTheme);
+
+    // Interrupt an in-flight ripple without restarting the SVG transitions.
+    // The update callback always reads the latest preference, even if skipped.
+    if (activeThemeTransition) {
+      const interrupted = activeThemeTransition;
+      interrupted.skipTransition();
+      clearThemeTransition(interrupted);
+      applyThemeFallback();
+      return;
+    }
+
+    if (reducedMotion.matches ||
+        typeof document.startViewTransition !== 'function' ||
+        root.classList.contains('theme-transitioning')) {
+      applyThemeFallback();
+      return;
+    }
 
     const rect = themeButton.getBoundingClientRect();
     const hasPointerCoords = event.clientX > 0 || event.clientY > 0;
@@ -112,48 +136,41 @@
       Math.max(y, window.innerHeight - y)
     );
 
-    if (!reducedMotion.matches && typeof document.startViewTransition === 'function') {
-      root.classList.add('is-theme-vt');
-      if (!isGoingDark) root.classList.add('is-theme-shrink');
-      const transition = document.startViewTransition(() => {
-        applyTheme(isGoingDark);
-      });
-      transition.ready.then(() => {
-        const clipPath = [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${endRadius}px at ${x}px ${y}px)`
-        ];
-        document.documentElement.animate(
-          {
-            clipPath: isGoingDark ? clipPath : [...clipPath].reverse()
-          },
-          {
-            duration: 560,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            fill: 'both',
-            pseudoElement: isGoingDark
-              ? '::view-transition-new(root)'
-              : '::view-transition-old(root)'
-          }
-        );
-      }).catch(() => {});
-      transition.finished.finally(() => {
-        root.classList.remove('is-theme-vt', 'is-theme-shrink');
-        if (!isGoingDark) triggerThemeIconAnimation();
-      });
-    } else {
-      if (!reducedMotion.matches) {
-        root.classList.add('theme-transitioning');
-        clearTimeout(themeFallbackTimer);
-        themeFallbackTimer = setTimeout(() => {
-          root.classList.remove('theme-transitioning');
-        }, 460);
-      }
-      applyTheme(true);
+    root.classList.add('is-theme-vt');
+    root.classList.toggle('is-theme-shrink', !isGoingDark);
+    let transition;
+    try {
+      transition = document.startViewTransition(() => applyTheme());
+    } catch {
+      root.classList.remove('is-theme-vt', 'is-theme-shrink');
+      applyThemeFallback();
+      return;
     }
+    activeThemeTransition = transition;
+
+    transition.ready.then(() => {
+      if (activeThemeTransition !== transition) return;
+      const clipPath = [
+        `circle(0px at ${x}px ${y}px)`,
+        `circle(${endRadius}px at ${x}px ${y}px)`
+      ];
+      root.animate(
+        { clipPath: isGoingDark ? clipPath : [...clipPath].reverse() },
+        {
+          duration: 560,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'both',
+          pseudoElement: isGoingDark
+            ? '::view-transition-new(root)'
+            : '::view-transition-old(root)'
+        }
+      );
+    }).catch(() => {});
+    const cleanup = () => clearThemeTransition(transition);
+    transition.finished.then(cleanup, cleanup);
   });
 
-  systemTheme.addEventListener('change', () => { if (!preferredTheme) applyTheme(true); });
+  systemTheme.addEventListener('change', () => { if (!preferredTheme) applyTheme(); });
   window.addEventListener('resize', updateLanguageSlider, { passive: true });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(updateLanguageSlider).catch(() => {});
