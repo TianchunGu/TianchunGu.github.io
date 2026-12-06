@@ -18,18 +18,18 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 - `index.html`：简介、动态、论文和教育经历。英文为默认正文，`data-zh` 为中文译文；同时维护这两处。
 - `assets/style.css`：配色、字体、布局、移动端与打印样式。
-- `assets/main.js`：中英文切换与主题偏好。English / 中文在页面顶部的固定工具栏中并列显示，滚动及短窗口中仍可见，当前语言通过高亮和 `aria-pressed` 标识；每次打开或刷新页面默认英文，语言选择仅对本次页面访问有效，主题偏好仍保存在本地。
+- `assets/main.js`：中英文切换、主题偏好、邮箱一键复制与 BibTeX 展开复制。English / 中文在页面顶部的固定工具栏中并列显示，滚动及短窗口中仍可见，当前语言通过高亮和 `aria-pressed` 标识；每次打开或刷新页面默认英文，语言选择仅对本次页面访问有效，主题偏好仍保存在本地。
 - `assets/analytics.js`：生产域名限制与 Vercount 计数脚本加载。
 - `favicon.ico`、`assets/favicon-32.png`：浏览器标签图标，均由同一张绿色头像生成；ICO 内含 16、32、48 像素版本。`assets/apple-touch-icon.png` 为 180 像素的 Apple 收藏/主屏幕图标。替换头像时同步重新生成，HTML 图标 URL 的版本参数用于更新缓存。
 - `assets/avatar.jpg`：用户指定的绿色卡通头像，直接复制自本机原图，页面以圆形展示。替换此文件即可更新头像。
-- 公开邮箱为 `tianchungu2001@gmail.com`，在 `index.html` 中同时维护显示文本与 `mailto:` 链接。
+- 公开邮箱为 `tianchungu2001@gmail.com`，左键点击直接复制到剪贴板并原地显示“已复制邮箱 / Copied”提示，同时保留 `mailto:` 作为右键“复制电子邮件地址”及无 JavaScript 时的兜底。
 
 本页根据现有资料填写。oneFCM 引用采用正式 `CITATION.cff` 中的 DOI、卷号和文章编号，2027 为出版年份；ISPA 仅标记已录用，未添加未经核实的 DOI、全文链接、检索状态或性能数字。教育经历中硕士毕业时间明确标为预计。头像与公开邮箱按用户指定添加；简历及 Google Scholar 地址尚未提供，页面不生成占位链接。发布前可按公开展示需求调整内容。
 
 ## 主题切换动效
 
 - 图标采用 [Theme Toggles / Within](https://toggles.dev/toggles/within) 的 SVG 与 CSS 变换参数，原作者 Alfie Jones，MIT 许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本站保留原本的目标主题图标语义（浅色显示月亮 / Dark，深色显示太阳 / Light）。
-- 单 SVG 的三个路径根据 `data-theme` 进行 500 ms 的可逆变换，无运行时动画库或外部 CDN。支持 View Transitions API 的浏览器保留 560 ms 页面圆形扩散，工具栏使用独立过渡图层；不支持该 API 时使用 CSS 配色过渡。重复点击中断旧页面扩散并改用 CSS 过渡；系统设置减少动态效果时不播放动效。
+- 单 SVG 的三个路径根据 `data-theme` 进行 650 ms 的可逆变换，无运行时动画库或外部 CDN。支持 View Transitions API 的浏览器保留 850 ms 页面圆形扩散，工具栏使用独立过渡图层；不支持该 API 时使用 CSS 配色过渡。重复点击中断旧页面扩散并改用 CSS 过渡；系统设置减少动态效果时不播放动效。
 
 ## 论文、导师与评级入口
 

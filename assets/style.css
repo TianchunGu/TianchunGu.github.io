@@ -134,12 +134,12 @@ html.theme-transitioning *:not(.within-part),
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
   transition:
-    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    fill 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    stroke 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    background-color 0.72s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.72s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.72s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.72s cubic-bezier(0.4, 0, 0.2, 1),
+    fill 0.72s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke 0.72s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 /* Two-phase smooth dissolve & rise when switching EN / 中文 */
@@ -420,7 +420,7 @@ html.theme-ready .language-slider {
 
 @media (prefers-reduced-motion: no-preference) {
   html.theme-ready .within-part {
-    transition: transform 500ms cubic-bezier(0, 0, 0, 1.25);
+    transition: transform 650ms cubic-bezier(0, 0, 0, 1.25);
   }
 }
 
@@ -512,10 +512,23 @@ html.theme-ready .language-slider {
   margin-bottom: 14px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .email {
+  display: flex;
+  justify-content: center;
   font-size: 13.5px;
   margin: 0 0 12px;
-  overflow-wrap: anywhere;
 }
 
 .email a {
@@ -523,7 +536,120 @@ html.theme-ready .language-slider {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  max-width: 100%;
   color: var(--link);
+  transition: color 0.25s ease;
+}
+
+.email a .icon-mail {
+  transition: color 0.28s ease;
+}
+
+.email a:hover,
+.email a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: none;
+}
+
+.email a:hover:not(.is-copied) .email-address {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.email-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.email-address {
+  display: inline-block;
+  overflow-wrap: anywhere;
+  transition: opacity 0.24s cubic-bezier(0.4, 0, 0.2, 1) 0.08s;
+}
+
+.email-feedback {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--green);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.email-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+.email-action .icon-copy {
+  opacity: 0.45;
+  transform: scale(1);
+  transition: opacity 0.22s ease 0.14s, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+.email a:hover .email-action .icon-copy,
+.email a:focus-visible .email-action .icon-copy {
+  opacity: 0.9;
+  transition-delay: 0s;
+}
+
+.email-action .icon-check {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--green);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.email-action .icon-check polyline {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0s linear 0.2s;
+}
+
+.email a.is-copied .icon-mail {
+  color: var(--green);
+  transition-duration: 0.2s;
+}
+
+.email a.is-copied .email-address {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.email a.is-copied .email-feedback {
+  opacity: 1;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.email a.is-copied .icon-copy {
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.14s ease, transform 0.16s ease;
+}
+
+.email a.is-copied .icon-check {
+  opacity: 1;
+  transition: opacity 0.12s ease 0.08s;
+}
+
+.email a.is-copied .icon-check polyline {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
 }
 
 .profile-links {
@@ -1031,6 +1157,8 @@ footer a:hover {
   }
   .profile { top: 32px; }
   .profile h1 { font-size: 26px; }
+  .email { font-size: 13px; }
+  .email a { gap: 5px; }
   .research-list { grid-template-columns: minmax(0, 1fr); }
   .education-row { display: block; }
   .education-date { text-align: left; margin-top: 4px; }
@@ -1125,7 +1253,9 @@ footer a:hover {
 @media print {
   .page { display: block; padding: 0; }
   .profile { position: static; text-align: left; margin-bottom: 24px; }
-  .portrait, .section-nav, .preferences, .site-stats, .bibtex-toggle, .bibtex-panel { display: none !important; }
+  .portrait, .section-nav, .preferences, .site-stats, .bibtex-toggle, .bibtex-panel, .email-action, .email-feedback, .email-status { display: none !important; }
+  .email { justify-content: flex-start; }
+  .email-address { opacity: 1 !important; }
   .chinese-name { display: inline; margin-left: 12px; }
   .profile-links { justify-content: start; }
   a { color: inherit; }

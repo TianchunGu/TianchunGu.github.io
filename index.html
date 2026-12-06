@@ -9,8 +9,8 @@
   <link rel="icon" href="favicon.ico?v=avatar-1" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon-32.png?v=avatar-1" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=avatar-1" sizes="180x180">
-  <link rel="stylesheet" href="assets/style.css?v=20261204-within-1">
-  <script src="assets/main.js?v=20261204-within-1" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261206-email-inline-5">
+  <script src="assets/main.js?v=20261206-email-inline-5" defer></script>
   <script src="assets/analytics.js" defer></script>
 </head>
 <body>
@@ -51,13 +51,21 @@
       <img class="portrait" src="assets/avatar.jpg" alt="Tianchun Gu’s avatar" width="140" height="140">
       <h1>Tianchun Gu <span class="chinese-name">顾天春</span></h1>
       <p class="role" data-zh="计算机科学与技术 · 硕士研究生">Master’s Student in Computer Science</p>
-      <p class="affiliation"><a href="https://www.xhu.edu.cn/" data-zh="西华大学">Xihua University</a></p>
+      <p class="affiliation"><a href="https://www.xhu.edu.cn/" target="_blank" rel="noopener noreferrer" data-zh="西华大学">Xihua University</a></p>
       <p class="location" data-zh="中国 · 成都">Chengdu, China</p>
       <p class="email">
-        <a href="mailto:tianchungu2001@gmail.com">
-          <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>tianchungu2001@gmail.com</span>
+        <a href="mailto:tianchungu2001@gmail.com" class="email-copy" data-email="tianchungu2001@gmail.com" aria-label="Copy email address tianchungu2001@gmail.com" title="Click to copy email">
+          <svg class="icon icon-mail" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="email-label">
+            <span class="email-address">tianchungu2001@gmail.com</span>
+            <span class="email-feedback" aria-hidden="true"></span>
+          </span>
+          <span class="email-action" aria-hidden="true">
+            <svg class="icon icon-copy" viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="icon icon-check" viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 17 20 6"/></svg>
+          </span>
         </a>
+        <span class="email-status sr-only" role="status" aria-live="polite"></span>
       </p>
       <div class="profile-links">
         <a href="https://github.com/TianchunGu" target="_blank" rel="noopener noreferrer">
@@ -71,6 +79,7 @@
       </div>
       <nav class="section-nav" aria-label="Sections">
         <a href="#about" class="is-active" data-zh="个人简介">About</a>
+        <a href="#news" data-zh="近期动态">News</a>
         <a href="#research" data-zh="研究方向">Research</a>
         <a href="#publications" data-zh="学术论文">Publications</a>
         <a href="#education" data-zh="教育经历">Education</a>
@@ -83,7 +92,7 @@
           <svg class="section-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
           <span data-zh="个人简介">About Me</span>
         </h2>
-        <p><span data-zh="你好，我是顾天春，目前在西华大学攻读计算机科学与技术硕士学位，师从">Hello! I am Tianchun Gu, a master's student in Computer Science and Technology at Xihua University, supervised by </span><a href="https://teacher.xhu.edu.cn/jsj/hgl/list.psp" data-zh="何冠霖博士">Dr. Guanlin He</a><span data-zh="。我关注并行算法与 CPU–GPU 异构计算，研究如何让聚类算法在不同硬件平台上高效运行。">. My research focuses on parallel algorithms and CPU–GPU heterogeneous computing, with an emphasis on efficient clustering across hardware platforms.</span></p>
+        <p><span data-zh="你好，我是顾天春，目前在西华大学攻读计算机科学与技术硕士学位，师从">Hello! I am Tianchun Gu, a master's student in Computer Science and Technology at Xihua University, supervised by </span><a href="https://teacher.xhu.edu.cn/jsj/hgl/list.psp" target="_blank" rel="noopener noreferrer" data-zh="何冠霖博士">Dr. Guanlin He</a><span data-zh="。我关注并行算法与 CPU–GPU 异构计算，研究如何让聚类算法在不同硬件平台上高效运行。">. My research focuses on parallel algorithms and CPU–GPU heterogeneous computing, with an emphasis on efficient clustering across hardware platforms.</span></p>
         <p data-zh="我的研究涉及模糊 c 均值聚类与结构化超图聚类，使用 SYCL/oneAPI 和 CUDA 开展实现与性能优化。我希望通过算法设计和硬件特性之间的协同，构建高效、可移植的计算方法。">My work spans fuzzy c-means clustering and structural hypergraph clustering, using SYCL/oneAPI and CUDA for implementation and performance optimization. I am interested in connecting algorithm design with hardware characteristics to build efficient, portable computing methods.</p>
       </section>
 
@@ -123,20 +132,20 @@
         <article class="publication">
           <div class="venue-mark">FGCS <span>2027</span></div>
           <div class="publication-body">
-            <h3><a href="https://doi.org/10.1016/j.future.2026.108936">oneFCM: An efficient and portable SYCL/oneAPI implementation of fuzzy c-means clustering</a></h3>
+            <h3><a href="https://doi.org/10.1016/j.future.2026.108936" target="_blank" rel="noopener noreferrer">oneFCM: An efficient and portable SYCL/oneAPI implementation of fuzzy c-means clustering</a></h3>
             <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
             <p class="venue"><em>Future Generation Computer Systems</em>, 189:108936, 2027.</p>
             <ul class="paper-ratings" aria-label="Venue rankings">
-              <li><a class="rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" title="China Computer Federation, category C">CCF C</a></li>
-              <li><a class="rating" href="https://topj.lib.whu.edu.cn/show.asp?cat=zk&amp;id=3311" title="CAS 2025: Computer Science, Zone 2" data-zh="中科院2区（2025）">CAS Zone 2 (2025)</a></li>
-              <li><a class="rating rating-q1" href="https://www.iit.comillas.edu/publicacion/info_revista/en/708/future-generation-computer-systems" title="JCR-JIF 2025 data: Q1; Computer Science, Theory &amp; Methods">JCR Q1 (2025)</a></li>
+              <li><a class="rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" target="_blank" rel="noopener noreferrer" title="China Computer Federation, category C">CCF C</a></li>
+              <li><a class="rating" href="https://topj.lib.whu.edu.cn/show.asp?cat=zk&amp;id=3311" target="_blank" rel="noopener noreferrer" title="CAS 2025: Computer Science, Zone 2" data-zh="中科院2区（2025）">CAS Zone 2 (2025)</a></li>
+              <li><a class="rating rating-q1" href="https://www.iit.comillas.edu/publicacion/info_revista/en/708/future-generation-computer-systems" target="_blank" rel="noopener noreferrer" title="JCR-JIF 2025 data: Q1; Computer Science, Theory &amp; Methods">JCR Q1 (2025)</a></li>
             </ul>
             <div class="paper-links">
-              <a href="https://doi.org/10.1016/j.future.2026.108936">
+              <a href="https://doi.org/10.1016/j.future.2026.108936" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
                 <span data-zh="论文">Paper</span>
               </a>
-              <a href="https://github.com/TianchunGu/oneFCM">
+              <a href="https://github.com/TianchunGu/oneFCM" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                 <span data-zh="代码">Code</span>
               </a>
@@ -169,10 +178,10 @@
             <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
             <p class="venue"><abbr title="IEEE International Symposium on Parallel and Distributed Processing with Applications">IEEE ISPA 2026</abbr><span class="publication-status" data-zh="已录用">Accepted</span></p>
             <ul class="paper-ratings" aria-label="Venue rankings">
-              <li><a class="rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" title="China Computer Federation, category C">CCF C</a></li>
+              <li><a class="rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" target="_blank" rel="noopener noreferrer" title="China Computer Federation, category C">CCF C</a></li>
             </ul>
             <div class="paper-links">
-              <a href="https://github.com/TianchunGu/Joint-PIOC">
+              <a href="https://github.com/TianchunGu/Joint-PIOC" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                 <span data-zh="代码">Code</span>
               </a>
@@ -195,7 +204,7 @@
         <div class="site-stats" aria-label="Visitor statistics">
           <span class="stat"><span data-zh="总浏览量">Views</span> <span id="vercount_value_site_pv">—</span></span>
           <span class="stat"><span data-zh="访客数">Visitors</span> <span id="vercount_value_site_uv">—</span></span>
-          <a class="stats-provider" href="https://www.vercount.one/" data-zh="统计：Vercount">Stats by Vercount</a>
+          <a class="stats-provider" href="https://www.vercount.one/" target="_blank" rel="noopener noreferrer" data-zh="统计：Vercount">Stats by Vercount</a>
           <span id="stats-preview" class="stats-preview" data-zh="上线后开始统计" hidden>Counting starts after launch</span>
         </div>
       </footer>

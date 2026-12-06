@@ -37,6 +37,25 @@
     themeButton.setAttribute('aria-label', ariaLabel);
   }
 
+  const emailLink = document.querySelector('.email-copy');
+  const emailFeedback = document.querySelector('.email-feedback');
+  const emailStatus = document.querySelector('.email-status');
+  let emailState = 'idle';
+
+  function getEmailCopiedLabel() {
+    return language === 'zh' ? '已复制邮箱' : 'Copied';
+  }
+
+  function updateEmailLabels() {
+    if (!emailLink) return;
+    const address = emailLink.dataset.email || '';
+    emailLink.setAttribute('title', language === 'zh' ? '点击复制邮箱' : 'Click to copy email');
+    emailLink.setAttribute('aria-label', language === 'zh' ? `复制邮箱地址 ${address}` : `Copy email address ${address}`);
+    if (emailState === 'copied' && emailFeedback) {
+      emailFeedback.textContent = getEmailCopiedLabel();
+    }
+  }
+
   function commitLanguageText() {
     root.lang = language === 'zh' ? 'zh-CN' : 'en';
     translations.forEach(node => {
@@ -44,6 +63,7 @@
       else node.innerHTML = english.get(node);
     });
     updateThemeLabel();
+    updateEmailLabels();
   }
 
   function applyLanguage(animate = false) {
@@ -86,7 +106,7 @@
       root.classList.add('theme-transitioning');
       themeFallbackTimer = setTimeout(() => {
         root.classList.remove('theme-transitioning');
-      }, 460);
+      }, 760);
     } else {
       root.classList.remove('theme-transitioning');
     }
@@ -157,8 +177,8 @@
       root.animate(
         { clipPath: isGoingDark ? clipPath : [...clipPath].reverse() },
         {
-          duration: 560,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          duration: 850,
+          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
           fill: 'both',
           pseudoElement: isGoingDark
             ? '::view-transition-new(root)'
@@ -174,6 +194,84 @@
   window.addEventListener('resize', updateLanguageSlider, { passive: true });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(updateLanguageSlider).catch(() => {});
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch { /* Fall back to execCommand below. */ }
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    helper.style.pointerEvents = 'none';
+    document.body.appendChild(helper);
+    helper.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    helper.remove();
+    return copied;
+  }
+
+  function selectNodeText(node) {
+    if (!node || !window.getSelection) return;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  // Click-to-copy email address while keeping mailto: for right-click / no-JS fallback.
+  if (emailLink) {
+    const emailAddressEl = emailLink.querySelector('.email-address');
+    let emailResetTimer = null;
+
+    const showEmailFeedback = state => {
+      emailState = state;
+      clearTimeout(emailResetTimer);
+      if (state === 'copied') {
+        if (emailFeedback) emailFeedback.textContent = getEmailCopiedLabel();
+        if (emailStatus) emailStatus.textContent = getEmailCopiedLabel();
+        emailLink.classList.add('is-copied');
+        emailResetTimer = setTimeout(() => {
+          emailState = 'idle';
+          emailLink.classList.remove('is-copied');
+          if (emailStatus) emailStatus.textContent = '';
+        }, 1600);
+      } else {
+        emailLink.classList.remove('is-copied');
+        if (emailStatus) {
+          emailStatus.textContent = language === 'zh' ? '已选中邮箱，请按 Ctrl 或 Cmd+C 复制' : 'Email selected; press Ctrl or Cmd+C to copy';
+        }
+        emailResetTimer = setTimeout(() => {
+          emailState = 'idle';
+          if (emailStatus) emailStatus.textContent = '';
+        }, 2000);
+      }
+    };
+
+    emailLink.addEventListener('click', async event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const address = emailLink.dataset.email || emailAddressEl?.textContent.trim() || '';
+      if (!address) return;
+      const ok = await copyText(address);
+      if (ok) {
+        showEmailFeedback('copied');
+      } else {
+        selectNodeText(emailAddressEl);
+        showEmailFeedback('fallback');
+      }
+    });
   }
 
   // BibTeX drawer & one-click copy.
@@ -193,15 +291,14 @@
     let resetTimer = null;
     copyBtn.addEventListener('click', async () => {
       const codeEl = document.getElementById(copyBtn.dataset.copyTarget);
-      if (!codeEl || !navigator.clipboard) return;
-      try {
-        await navigator.clipboard.writeText(codeEl.textContent.trim());
-        if (labelSpan) labelSpan.textContent = language === 'zh' ? '已复制' : 'Copied';
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-          if (labelSpan) labelSpan.textContent = language === 'zh' ? '复制' : 'Copy';
-        }, 1600);
-      } catch { /* Ignore clipboard errors in restricted contexts. */ }
+      if (!codeEl) return;
+      const ok = await copyText(codeEl.textContent.trim());
+      if (!ok) return;
+      if (labelSpan) labelSpan.textContent = language === 'zh' ? '已复制' : 'Copied';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        if (labelSpan) labelSpan.textContent = language === 'zh' ? '复制' : 'Copy';
+      }, 1600);
     });
   });
 
