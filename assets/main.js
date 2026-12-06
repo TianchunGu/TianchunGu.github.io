@@ -113,9 +113,11 @@
     applyTheme();
   }
 
-  function clearThemeTransition(transition) {
-    if (activeThemeTransition !== transition) return;
+  function clearThemeTransition(rec) {
+    if (activeThemeTransition !== rec) return;
     activeThemeTransition = null;
+    applyTheme();
+    void root.offsetWidth;
     root.classList.remove('is-theme-vt', 'is-theme-shrink');
   }
 
@@ -125,19 +127,25 @@
     applyLanguage(true);
   }));
 
-  themeButton.addEventListener('click', event => {
+  function handleThemeToggle(clientX, clientY) {
     const isGoingDark = (preferredTheme || root.dataset.theme) !== 'dark';
-    preferredTheme = isGoingDark ? 'dark' : 'light';
+    const nextTheme = isGoingDark ? 'dark' : 'light';
+    preferredTheme = nextTheme;
     save('homepage-theme', preferredTheme);
 
-    // Interrupt an in-flight ripple without restarting the SVG transitions.
-    // The update callback always reads the latest preference, even if skipped.
+    // Reverse an in-flight ripple smoothly from its current radius instead of
+    // snapping or falling back to a full-page fade.
     if (activeThemeTransition) {
-      const interrupted = activeThemeTransition;
-      interrupted.skipTransition();
-      clearThemeTransition(interrupted);
-      applyThemeFallback();
-      return;
+      const rec = activeThemeTransition;
+      if (rec.anim && rec.anim.playState !== 'finished') {
+        rec.anim.playbackRate = nextTheme === rec.startedTheme ? 1 : -1;
+        return;
+      }
+      if (!rec.ready) {
+        return;
+      }
+      rec.transition.skipTransition();
+      clearThemeTransition(rec);
     }
 
     if (reducedMotion.matches ||
@@ -148,9 +156,9 @@
     }
 
     const rect = themeButton.getBoundingClientRect();
-    const hasPointerCoords = event.clientX > 0 || event.clientY > 0;
-    const x = hasPointerCoords ? event.clientX : rect.left + rect.width / 2;
-    const y = hasPointerCoords ? event.clientY : rect.top + rect.height / 2;
+    const hasPointerCoords = clientX > 0 || clientY > 0;
+    const x = hasPointerCoords ? clientX : rect.left + rect.width / 2;
+    const y = hasPointerCoords ? clientY : rect.top + rect.height / 2;
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
@@ -166,15 +174,17 @@
       applyThemeFallback();
       return;
     }
-    activeThemeTransition = transition;
+    const rec = { transition, anim: null, startedTheme: nextTheme, ready: false };
+    activeThemeTransition = rec;
 
     transition.ready.then(() => {
-      if (activeThemeTransition !== transition) return;
+      if (activeThemeTransition !== rec) return;
+      rec.ready = true;
       const clipPath = [
         `circle(0px at ${x}px ${y}px)`,
         `circle(${endRadius}px at ${x}px ${y}px)`
       ];
-      root.animate(
+      const anim = root.animate(
         { clipPath: isGoingDark ? clipPath : [...clipPath].reverse() },
         {
           duration: 850,
@@ -185,10 +195,37 @@
             : '::view-transition-old(root)'
         }
       );
+      rec.anim = anim;
+      if (preferredTheme !== rec.startedTheme) {
+        anim.playbackRate = -1;
+      }
+      anim.onfinish = () => clearThemeTransition(rec);
     }).catch(() => {});
-    const cleanup = () => clearThemeTransition(transition);
+
+    const cleanup = () => clearThemeTransition(rec);
     transition.finished.then(cleanup, cleanup);
+  }
+
+  themeButton.addEventListener('click', event => {
+    handleThemeToggle(event.clientX, event.clientY);
   });
+
+  // Chromium routes pointer clicks on active view-transition overlays to <html>;
+  // forward clicks inside the theme button bounds so rapid clicks never drop.
+  document.addEventListener('click', event => {
+    if (!activeThemeTransition || themeButton.contains(event.target)) return;
+    const rect = themeButton.getBoundingClientRect();
+    if (
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+      handleThemeToggle(event.clientX, event.clientY);
+    }
+  }, true);
 
   systemTheme.addEventListener('change', () => { if (!preferredTheme) applyTheme(); });
   window.addEventListener('resize', updateLanguageSlider, { passive: true });

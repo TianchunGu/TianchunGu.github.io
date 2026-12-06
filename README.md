@@ -29,7 +29,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ## 主题切换动效
 
 - 图标采用 [Theme Toggles / Within](https://toggles.dev/toggles/within) 的 SVG 与 CSS 变换参数，原作者 Alfie Jones，MIT 许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本站保留原本的目标主题图标语义（浅色显示月亮 / Dark，深色显示太阳 / Light）。
-- 单 SVG 的三个路径根据 `data-theme` 进行 650 ms 的可逆变换，无运行时动画库或外部 CDN。支持 View Transitions API 的浏览器保留 850 ms 页面圆形扩散，工具栏使用独立过渡图层；不支持该 API 时使用 CSS 配色过渡。重复点击中断旧页面扩散并改用 CSS 过渡；系统设置减少动态效果时不播放动效。
+- 单 SVG 的三个路径根据 `data-theme` 进行 650 ms 的可逆变换，无运行时动画库或外部 CDN。支持 View Transitions API 的浏览器保留 850 ms 页面圆形扩散，工具栏使用独立过渡图层；不支持该 API 时使用 CSS 配色过渡。动画期间连续点击会自动接管按钮点击并平滑反转当前波纹方向，系统设置减少动态效果时不播放动效。
 
 ## 论文、导师与评级入口
 

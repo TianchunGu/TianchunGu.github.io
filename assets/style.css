@@ -123,9 +123,9 @@ html.is-theme-vt .toolbar-pill {
   mix-blend-mode: normal;
 }
 
-html.is-theme-vt body,
-html.is-theme-vt .toolbar-pill,
-html.is-theme-vt .language-slider {
+html.is-theme-vt *:not(.within-part),
+html.is-theme-vt *::before,
+html.is-theme-vt *::after {
   transition: none !important;
 }
 
