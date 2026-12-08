@@ -1092,6 +1092,15 @@ section:target h2 {
   margin-bottom: 2px;
 }
 
+.education-row h3 a {
+  color: var(--heading);
+}
+
+.education-row h3 a:hover,
+.education-row h3 a:focus-visible {
+  color: var(--link);
+}
+
 .education-row p {
   font-size: 15px;
   margin-bottom: 0;
