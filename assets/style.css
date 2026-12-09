@@ -654,21 +654,27 @@ html.theme-ready .language-slider {
 
 .profile-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  font-size: 13.5px;
 }
 
 .profile-links a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--text);
   font-weight: 500;
+}
+
+.profile-links .icon {
+  width: 18px;
+  height: 18px;
 }
 
 .profile-links a:hover {

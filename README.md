@@ -24,7 +24,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - `assets/avatar.jpg`：用户指定的绿色卡通头像，直接复制自本机原图，页面以圆形展示。替换此文件即可更新头像。
 - 公开邮箱为 `tianchungu2001@gmail.com`，左键点击直接复制到剪贴板并原地显示“已复制邮箱 / Copied”提示，同时保留 `mailto:` 作为右键“复制电子邮件地址”及无 JavaScript 时的兜底。
 
-本页根据现有资料填写。oneFCM 引用采用正式 `CITATION.cff` 中的 DOI、卷号和文章编号，2027 为出版年份；ISPA 仅标记已录用，未添加未经核实的 DOI、全文链接、检索状态或性能数字。教育经历中硕士毕业时间明确标为预计。头像与公开邮箱按用户指定添加；简历及 Google Scholar 地址尚未提供，页面不生成占位链接。发布前可按公开展示需求调整内容。
+本页根据现有资料填写。oneFCM 引用采用正式 `CITATION.cff` 中的 DOI、卷号和文章编号，2027 为出版年份；ISPA 仅标记已录用，未添加未经核实的 DOI、全文链接、检索状态或性能数字。教育经历中硕士毕业时间明确标为预计。头像与公开邮箱按用户指定添加；左侧外部链接依次为 [Google Scholar](https://scholar.google.com/citations?user=HU23IyMAAAAJ)、GitHub 和 ORCID，采用图标按钮，通过 `title` 提供悬停名称，并以 `aria-label` 保留无障碍名称。简历尚未提供，页面不生成占位链接。发布前可按公开展示需求调整内容。
 
 ## 主题切换动效
 
