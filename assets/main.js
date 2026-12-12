@@ -5,7 +5,9 @@
   const themeButton = document.querySelector('#theme');
   const themeLabel = themeButton.querySelector('.theme-label');
   const translations = [...document.querySelectorAll('[data-zh]')];
-  const english = new Map(translations.map(node => [node, node.innerHTML]));
+  const english = new Map(translations.map(node => [node, node.textContent]));
+  const ariaLabels = [...document.querySelectorAll('[data-aria-zh]')]
+    .map(node => ({ node, en: node.getAttribute('aria-label'), zh: node.dataset.ariaZh }));
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Preferences remain usable without storage. */ } };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,11 +61,12 @@
   function commitLanguageText() {
     root.lang = language === 'zh' ? 'zh-CN' : 'en';
     translations.forEach(node => {
-      if (language === 'zh') node.textContent = node.dataset.zh;
-      else node.innerHTML = english.get(node);
+      node.textContent = language === 'zh' ? node.dataset.zh : english.get(node);
     });
+    ariaLabels.forEach(label => label.node.setAttribute('aria-label', label[language]));
     updateThemeLabel();
     updateEmailLabels();
+    scheduleScrollSpy();
   }
 
   function applyLanguage(animate = false) {
@@ -313,9 +316,9 @@
 
   // BibTeX drawer & one-click copy.
   document.querySelectorAll('.bibtex-toggle').forEach(toggle => {
-    toggle.hidden = false;
-    const panel = document.getElementById(toggle.dataset.bibtexTarget);
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
     if (!panel) return;
+    toggle.hidden = false;
     toggle.addEventListener('click', () => {
       const expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
@@ -358,9 +361,15 @@
   function updateScrollSpy() {
     ticking = false;
     if (!trackedSections.length) return;
-    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-    if (nearBottom) {
-      setActiveLink(trackedSections[trackedSections.length - 1].link);
+    const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 1;
+    if (atBottom) {
+      // Several anchors can share the last scroll position on a tall screen.
+      const target = document.querySelector(':target');
+      const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const anchored = target && target.getBoundingClientRect().top >= offset - 1
+        && trackedSections.find(({ section }) => section.contains(target));
+      const fallback = window.scrollY > 0 ? trackedSections.length - 1 : 0;
+      setActiveLink(anchored ? anchored.link : trackedSections[fallback].link);
       return;
     }
     let current = trackedSections[0].link;
@@ -370,18 +379,21 @@
     setActiveLink(current);
   }
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(updateScrollSpy);
-      ticking = true;
-    }
-  }, { passive: true });
+  function scheduleScrollSpy() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateScrollSpy);
+  }
 
-  navLinks.forEach(link => link.addEventListener('click', () => setActiveLink(link)));
+  window.addEventListener('scroll', scheduleScrollSpy, { passive: true });
+  window.addEventListener('hashchange', scheduleScrollSpy);
+  window.addEventListener('resize', scheduleScrollSpy);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(scheduleScrollSpy).observe(document.querySelector('main'));
+  }
 
   applyTheme();
   applyLanguage();
-  updateScrollSpy();
   [...languageButtons, themeButton].forEach(button => { button.disabled = false; });
   requestAnimationFrame(() => {
     updateLanguageSlider();
