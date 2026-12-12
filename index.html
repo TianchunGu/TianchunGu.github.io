@@ -63,7 +63,7 @@
   <link rel="icon" href="favicon.ico?v=avatar-1" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon-32.png?v=avatar-1" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=avatar-1" sizes="180x180">
-  <link rel="stylesheet" href="assets/style.css?v=20261212-venue-type-1">
+  <link rel="stylesheet" href="assets/style.css?v=20261212-publications-1">
   <script src="assets/main.js?v=20261212-profile-1" defer></script>
   <script src="assets/analytics.js" defer></script>
 </head>
@@ -163,15 +163,13 @@
           <span data-zh="学术论文">Publications</span>
         </h2>
         <article class="publication" id="onefcm">
-          <div class="venue-mark">
-            FGCS <span>2027</span>
-            <span class="venue-type" data-zh="期刊">Journal</span>
-          </div>
+          <div class="venue-mark">FGCS <span>2027</span></div>
           <div class="publication-body">
             <h3 lang="en"><a href="https://doi.org/10.1016/j.future.2026.108936" target="_blank" rel="noopener noreferrer">oneFCM: An efficient and portable SYCL/oneAPI implementation of fuzzy c-means clustering</a></h3>
             <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
             <p class="venue"><em>Future Generation Computer Systems</em>, 189:108936, 2027.</p>
-            <ul class="paper-ratings" aria-label="Venue rankings" data-aria-zh="期刊与会议评级">
+            <ul class="paper-ratings" aria-label="Publication type and rankings" data-aria-zh="论文类型及评级">
+              <li class="venue-type" data-zh="期刊">Journal</li>
               <li><a class="rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" target="_blank" rel="noopener noreferrer" title="China Computer Federation, category C">CCF C</a></li>
               <li><a class="rating" href="https://topj.lib.whu.edu.cn/show.asp?cat=zk&amp;id=3311" target="_blank" rel="noopener noreferrer" title="CAS 2025: Computer Science, Zone 2" data-zh="中科院2区（2025）">CAS Zone 2 (2025)</a></li>
               <li><a class="rating" href="https://www.iit.comillas.edu/publicacion/info_revista/en/708/future-generation-computer-systems" target="_blank" rel="noopener noreferrer" title="JCR-JIF 2025 data: Q1; Computer Science, Theory &amp; Methods">JCR Q1 (2025)</a></li>
@@ -190,6 +188,10 @@
                 <span>BibTeX</span>
               </button>
             </div>
+            <details class="paper-summary">
+              <summary aria-label="Summary · oneFCM" data-aria-zh="摘要 · oneFCM" data-zh="摘要">Summary</summary>
+              <p data-zh="oneFCM 用同一套 SYCL/oneAPI 代码在 CPU 和 GPU 上实现模糊 c 均值聚类。迭代数据保留在计算设备上，聚类中心通过分层归约更新，隶属度更新则复用片上数据。模糊指数为 2 时，相比复现的已发表基线，平均单次迭代在测试 CPU 上加速约 5–56 倍，在测试 GPU 上加速约 11–160 倍。">oneFCM runs fuzzy c-means on CPUs and GPUs from a single SYCL/oneAPI codebase. It keeps data on the device across iterations, uses hierarchical reductions to update cluster centers and reuses on-chip data to update memberships. With the fuzzifier set to 2, average iterations were about 5–56× faster on the tested CPU and 11–160× faster on the tested GPU than in our reproductions of published baselines.</p>
+            </details>
             <div id="bibtex-onefcm" class="bibtex-panel" hidden>
               <div class="bibtex-header">
                 <span>BibTeX</span>
@@ -205,22 +207,16 @@
   doi     = {10.1016/j.future.2026.108936}
 }</code></pre>
             </div>
-            <details class="paper-summary">
-              <summary aria-label="Research summary · oneFCM" data-aria-zh="研究摘要 · oneFCM" data-zh="研究摘要">Research summary</summary>
-              <p data-zh="oneFCM 用同一套 SYCL/oneAPI 代码在 CPU 和 GPU 上实现模糊 c 均值聚类。迭代数据保留在计算设备上，聚类中心通过分层归约更新，隶属度更新则复用片上数据。模糊指数为 2 时，相比复现的已发表基线，平均单次迭代在测试 CPU 上加速约 5–56 倍，在测试 GPU 上加速约 11–160 倍。">oneFCM runs fuzzy c-means on CPUs and GPUs from a single SYCL/oneAPI codebase. It keeps data on the device across iterations, uses hierarchical reductions to update cluster centers and reuses on-chip data to update memberships. With the fuzzifier set to 2, average iterations were about 5–56× faster on the tested CPU and 11–160× faster on the tested GPU than in our reproductions of published baselines.</p>
-            </details>
           </div>
         </article>
         <article class="publication" id="joint-pioc">
-          <div class="venue-mark">
-            ISPA <span>2026</span>
-            <span class="venue-type" data-zh="会议">Conference</span>
-          </div>
+          <div class="venue-mark">ISPA <span>2026</span></div>
           <div class="publication-body">
             <h3 lang="en">Accelerating LSBI Construction with Parallel Joint Computation for Structural Hypergraph Clustering</h3>
             <p class="authors"><strong>Tianchun Gu</strong>, Guanlin He</p>
             <p class="venue"><abbr title="IEEE International Symposium on Parallel and Distributed Processing with Applications">IEEE ISPA 2026</abbr><span class="publication-status" data-zh="已录用">Accepted</span></p>
-            <ul class="paper-ratings" aria-label="Venue rankings" data-aria-zh="期刊与会议评级">
+            <ul class="paper-ratings" aria-label="Publication type and rankings" data-aria-zh="论文类型及评级">
+              <li class="venue-type" data-zh="会议">Conference</li>
               <li><a class="rating" href="https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/" target="_blank" rel="noopener noreferrer" title="China Computer Federation, category C">CCF C</a></li>
             </ul>
             <div class="paper-links">
@@ -233,6 +229,10 @@
                 <span>BibTeX</span>
               </button>
             </div>
+            <details class="paper-summary">
+              <summary aria-label="Summary · Joint-PIOC" data-aria-zh="摘要 · Joint-PIOC" data-zh="摘要">Summary</summary>
+              <p data-zh="构建 HSCAN 的轻量级相似度桶索引（LSBI）时，每对相邻超边在遍历中出现的次数恰好等于它们的共享顶点数。Joint PIOC 利用这一关系，在识别超边对的同时计算重叠大小，省去原始超边对键的存储和排序。我们在 7 个数据集、3 款 CPU 和 3 款 GPU 上评估了这套 SYCL 实现。">To build HSCAN’s Lightweight Similarity Bucket Index (LSBI), Joint PIOC counts how often each pair of hyperedges occurs during traversal. Each shared vertex contributes one occurrence, so the count gives the exact overlap without storing and sorting raw pair keys. We evaluated the SYCL implementation on seven datasets across three CPUs and three GPUs.</p>
+            </details>
             <div id="bibtex-joint-pioc" class="bibtex-panel" hidden>
               <div class="bibtex-header">
                 <span>BibTeX</span>
@@ -245,10 +245,6 @@
   howpublished = {Accepted as a Full Regular Paper at IEEE ISPA 2026}
 }</code></pre>
             </div>
-            <details class="paper-summary">
-              <summary aria-label="Research summary · Joint-PIOC" data-aria-zh="研究摘要 · Joint-PIOC" data-zh="研究摘要">Research summary</summary>
-              <p data-zh="构建 HSCAN 的轻量级相似度桶索引（LSBI）时，每对相邻超边在遍历中出现的次数恰好等于它们的共享顶点数。Joint PIOC 利用这一关系，在识别超边对的同时计算重叠大小，省去原始超边对键的存储和排序。我们在 7 个数据集、3 款 CPU 和 3 款 GPU 上评估了这套 SYCL 实现。">To build HSCAN’s Lightweight Similarity Bucket Index (LSBI), Joint PIOC counts how often each pair of hyperedges occurs during traversal. Each shared vertex contributes one occurrence, so the count gives the exact overlap without storing and sorting raw pair keys. We evaluated the SYCL implementation on seven datasets across three CPUs and three GPUs.</p>
-            </details>
           </div>
         </article>
       </section>
