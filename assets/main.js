@@ -42,23 +42,32 @@
   const emailLink = document.querySelector('.email-copy');
   const emailFeedback = document.querySelector('.email-feedback');
   const emailStatus = document.querySelector('.email-status');
-  let emailState = 'idle';
-
-  function getEmailCopiedLabel() {
-    return language === 'zh' ? '已复制邮箱' : 'Copied';
-  }
 
   function updateEmailLabels() {
     if (!emailLink) return;
     const address = emailLink.dataset.email || '';
     emailLink.setAttribute('title', language === 'zh' ? '点击复制邮箱' : 'Click to copy email');
     emailLink.setAttribute('aria-label', language === 'zh' ? `复制邮箱地址 ${address}` : `Copy email address ${address}`);
-    if (emailState === 'copied' && emailFeedback) {
-      emailFeedback.textContent = getEmailCopiedLabel();
-    }
   }
 
-  function commitLanguageText() {
+  // Anchor a visible block near the reading edge, even when its heading is offscreen.
+  function readingPosition() {
+    if (window.scrollY <= 0) return null;
+    const edge = parseFloat(getComputedStyle(root).scrollPaddingTop);
+    const blocks = document.querySelectorAll(
+      'main h2, #research, .keywords, .venue-mark, .publication h3, .authors, .venue, .paper-ratings, ' +
+      '.paper-links summary, .paper-panel, .news-list li, .education-row, footer'
+    );
+    for (const block of blocks) {
+      const { top, bottom } = block.getBoundingClientRect();
+      if (bottom > edge && top < window.innerHeight) return { block, top };
+    }
+    return null;
+  }
+
+  function commitLanguageText(preservePosition = false) {
+    const anchor = preservePosition && readingPosition();
+    clearCopyFeedback();
     root.lang = language === 'zh' ? 'zh-CN' : 'en';
     translations.forEach(node => {
       node.textContent = language === 'zh' ? node.dataset.zh : english.get(node);
@@ -66,6 +75,10 @@
     ariaLabels.forEach(label => label.node.setAttribute('aria-label', label[language]));
     updateThemeLabel();
     updateEmailLabels();
+    if (anchor) {
+      const delta = anchor.block.getBoundingClientRect().top - anchor.top;
+      if (Math.abs(delta) >= 0.5) window.scrollBy({ top: delta, behavior: 'instant' });
+    }
     scheduleScrollSpy();
   }
 
@@ -77,25 +90,16 @@
     updateLanguageSlider();
 
     if (!animate || reducedMotion.matches) {
-      root.classList.remove('is-lang-out', 'is-lang-enter');
-      commitLanguageText();
+      root.classList.remove('is-lang-out');
+      commitLanguageText(animate);
       return;
     }
 
-    // Phase 1: softly dissolve current content while slider starts gliding.
-    root.classList.remove('is-lang-enter');
     root.classList.add('is-lang-out');
-
     langTransitionTimer = setTimeout(() => {
-      // Phase 2: swap text while invisible (no layout jump), then glide in smoothly.
-      commitLanguageText();
+      commitLanguageText(true);
       root.classList.remove('is-lang-out');
-      root.classList.add('is-lang-enter');
-      void root.offsetWidth;
-      requestAnimationFrame(() => {
-        root.classList.remove('is-lang-enter');
-      });
-    }, 145);
+    }, 100);
   }
 
   function applyTheme() {
@@ -249,6 +253,7 @@
     helper.style.position = 'fixed';
     helper.style.opacity = '0';
     helper.style.pointerEvents = 'none';
+    const focused = document.activeElement;
     document.body.appendChild(helper);
     helper.select();
     let copied = false;
@@ -258,6 +263,7 @@
       copied = false;
     }
     helper.remove();
+    focused?.focus({ preventScroll: true });
     return copied;
   }
 
@@ -270,47 +276,48 @@
     selection.addRange(range);
   }
 
-  // Click-to-copy email address while keeping mailto: for right-click / no-JS fallback.
+  // Only the most recent copy operation owns the selection and feedback.
+  let copyResetTimer;
+  let activeCopy = null;
+
+  function clearCopyFeedback() {
+    if (!activeCopy) return;
+    clearTimeout(copyResetTimer);
+    const { control, status, label } = activeCopy;
+    control.classList.remove('is-copied');
+    status.textContent = '';
+    status.classList.add('sr-only');
+    if (label) label.textContent = language === 'zh' ? label.dataset.zh : english.get(label);
+    activeCopy = null;
+  }
+
+  async function copyWithFeedback(control, source, status) {
+    clearCopyFeedback();
+    const label = control === emailLink ? null : control.querySelector('span');
+    const operation = { control, status, label };
+    activeCopy = operation;
+    const copied = await copyText(source.textContent.trim());
+    if (activeCopy !== operation) return;
+    if (copied) {
+      const message = language === 'zh' ? (label ? '已复制' : '已复制邮箱') : 'Copied';
+      (label || emailFeedback).textContent = message;
+      control.classList.add('is-copied');
+      status.textContent = message;
+    } else {
+      selectNodeText(source);
+      status.classList.remove('sr-only');
+      status.textContent = language === 'zh' ? '已选中文字，请手动复制' : 'Text selected. Copy manually.';
+    }
+    copyResetTimer = setTimeout(clearCopyFeedback, copied ? 1600 : 5000);
+  }
+
+  // Preserve mailto: for modified clicks, the context menu and no-JS browsing.
   if (emailLink) {
     const emailAddressEl = emailLink.querySelector('.email-address');
-    let emailResetTimer = null;
-
-    const showEmailFeedback = state => {
-      emailState = state;
-      clearTimeout(emailResetTimer);
-      if (state === 'copied') {
-        if (emailFeedback) emailFeedback.textContent = getEmailCopiedLabel();
-        if (emailStatus) emailStatus.textContent = getEmailCopiedLabel();
-        emailLink.classList.add('is-copied');
-        emailResetTimer = setTimeout(() => {
-          emailState = 'idle';
-          emailLink.classList.remove('is-copied');
-          if (emailStatus) emailStatus.textContent = '';
-        }, 1600);
-      } else {
-        emailLink.classList.remove('is-copied');
-        if (emailStatus) {
-          emailStatus.textContent = language === 'zh' ? '已选中邮箱，请按 Ctrl 或 Cmd+C 复制' : 'Email selected; press Ctrl or Cmd+C to copy';
-        }
-        emailResetTimer = setTimeout(() => {
-          emailState = 'idle';
-          if (emailStatus) emailStatus.textContent = '';
-        }, 2000);
-      }
-    };
-
-    emailLink.addEventListener('click', async event => {
+    emailLink.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const address = emailLink.dataset.email || emailAddressEl?.textContent.trim() || '';
-      if (!address) return;
-      const ok = await copyText(address);
-      if (ok) {
-        showEmailFeedback('copied');
-      } else {
-        selectNodeText(emailAddressEl);
-        showEmailFeedback('fallback');
-      }
+      copyWithFeedback(emailLink, emailAddressEl, emailStatus);
     });
   }
 
@@ -319,16 +326,9 @@
     const summary = panel.querySelector('summary');
     const button = panel.querySelector('.panel-copy');
     const source = document.getElementById(button.dataset.copyTarget);
-    const label = button.querySelector('span');
-    let resetTimer;
-    const resetLabel = () => {
-      clearTimeout(resetTimer);
-      label.textContent = language === 'zh' ? label.dataset.zh : english.get(label);
-    };
-
     panel.addEventListener('toggle', () => {
       if (!panel.open) {
-        resetLabel();
+        if (activeCopy?.control === button) clearCopyFeedback();
         return;
       }
       // Older browsers ignore the exclusive group on <details name="…">.
@@ -344,17 +344,12 @@
     });
 
     if (!source) return;
+    const status = document.createElement('div');
+    status.className = 'panel-status sr-only';
+    status.setAttribute('role', 'status');
+    source.before(status);
     button.hidden = false;
-    button.addEventListener('click', async () => {
-      if (!await copyText(source.textContent.trim())) {
-        selectNodeText(source);
-        return;
-      }
-      if (!panel.open) return;
-      label.textContent = language === 'zh' ? '已复制' : 'Copied';
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(resetLabel, 1600);
-    });
+    button.addEventListener('click', () => copyWithFeedback(button, source, status));
   });
 
   // Lightweight section scroll-spy for sidebar navigation.

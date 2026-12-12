@@ -14,6 +14,18 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 打开 http://127.0.0.1:8765 。直接打开 `index.html` 也能浏览正文；主题偏好能否保存取决于浏览器对本地文件的限制。
 
+## 本地界面检查
+
+视觉层级、双语交互和验收场景见 [DESIGN.md](DESIGN.md)。使用已有 Python Playwright 开发环境时，可从仓库根目录运行以下检查。首次使用时，在独立虚拟环境中运行 `python -m pip install playwright` 和 `python -m playwright install chromium` 即可。部署和普通预览无需这些工具。
+
+```sh
+python tests/check_ui.py
+# 已安装相应浏览器时，可指定多个引擎
+python tests/check_ui.py chromium webkit firefox
+```
+
+脚本直接打开本地文件，模拟剪贴板成功与失败，检查中英文、深浅色、触控区域、展开面板、阅读位置和无脚本键盘操作。不会改写系统剪贴板。语言切换保留当前阅读区域，自动复制失败时会选中文字并提示手动复制。
+
 ## 修改内容
 
 - `index.html`：简介、论文、动态和教育经历。英文为默认正文，`data-zh` 为中文译文，`data-aria-zh` 为中文辅助标签。带 `data-zh` 的元素只放纯文本，链接等子元素应单独标记，避免切换语言时丢失结构。
