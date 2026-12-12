@@ -40,6 +40,9 @@ def check_layout(page, width):
             if width <= 680:
                 targets = page.locator(".toolbar-pill button, .section-nav a, .profile-links a, .paper-links a, summary")
                 assert targets.evaluate_all("els => els.every(el => el.offsetHeight >= 44 && el.offsetWidth >= 44)")
+                assert page.locator(".section-nav a").evaluate_all(
+                    "links => new Set(links.map(link => link.offsetTop)).size === 1"
+                ), (width, language, theme)
 
 
 def check_reading(page, width):
@@ -159,12 +162,37 @@ def check_theme_and_icons(page):
     assert page.evaluate("localStorage.getItem('homepage-theme')") == initial
 
 
+def check_research(page):
+    page.set_viewport_size({"width": 320, "height": 844})
+    page.goto(PAGE + "#research")
+    page.wait_for_selector('.section-nav a[href="#research"][aria-current="true"]')
+    heading = page.locator("section#research h2")
+    assert heading.inner_text().strip() == "Research Interests"
+    topics = page.locator(".research-list h3")
+    assert topics.all_text_contents() == ["Parallel & Heterogeneous Computing", "Scalable Clustering Algorithms"]
+    blocks = page.locator(".research-list li")
+    assert blocks.evaluate_all("([a, b]) => b.offsetTop >= a.offsetTop + a.offsetHeight")
+    before = heading.bounding_box()["y"]
+    assert before >= page.locator(".toolbar-pill").evaluate("el => el.getBoundingClientRect().bottom")
+    switch(page, "zh")
+    assert heading.inner_text().strip() == "研究方向"
+    assert abs(heading.bounding_box()["y"] - before) <= 1
+    assert page.locator("#research .keywords").is_visible()
+    assert topics.all_text_contents() == ["并行与异构计算", "可扩展聚类算法"]
+    page.set_viewport_size({"width": 1440, "height": 1080})
+    assert blocks.evaluate_all("([a, b]) => a.offsetTop === b.offsetTop && b.offsetLeft > a.offsetLeft")
+
+
 def check_navigation(page):
     # 高窗口里多个锚点可能共用最后一个滚动位置。
     page.set_viewport_size({"width": 1440, "height": 1080})
     page.goto(PAGE)
-    for target in ("news", "education", "joint-pioc", "onefcm", "about"):
-        page.locator(f'a[href="#{target}"]').press("Enter")
+    for source, target in (
+        (".section-nav", "research"), (".section-nav", "publications"),
+        (".section-nav", "news"), (".section-nav", "education"),
+        (".news-list", "joint-pioc"), (".news-list", "onefcm"), (".section-nav", "about"),
+    ):
+        page.locator(f'{source} a[href="#{target}"]').press("Enter")
         section = "publications" if target in ("joint-pioc", "onefcm") else target
         page.wait_for_function("""id => {
           const nav = document.querySelector('.section-nav');
@@ -187,6 +215,7 @@ with sync_playwright() as playwright:
             check_layout(page, width)
         for width in (320, 390, 1440):
             check_reading(page, width)
+        check_research(page)
         page.set_viewport_size({"width": 320, "height": 568})
         page.goto(PAGE)
         page.add_style_tag(content="html { font-size: 200%; }")

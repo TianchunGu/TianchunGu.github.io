@@ -63,8 +63,8 @@
   <link rel="icon" href="favicon.ico?v=avatar-1" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon-32.png?v=avatar-1" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=avatar-1" sizes="180x180">
-  <link rel="stylesheet" href="assets/style.css?v=20261212-email-1">
-  <script src="assets/main.js?v=20261212-motion-2" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261212-research-2">
+  <script src="assets/main.js?v=20261212-research-2" defer></script>
   <script src="assets/analytics.js" defer></script>
 </head>
 <body>
@@ -150,6 +150,7 @@
       </div>
       <nav class="section-nav" aria-label="Sections" data-aria-zh="页面导航">
         <a href="#about" class="is-active" data-zh="个人简介">About</a>
+        <a href="#research" data-zh="研究方向">Research</a>
         <a href="#publications" data-zh="学术论文">Publications</a>
         <a href="#news" data-zh="近期动态">News</a>
         <a href="#education" data-zh="教育经历">Education</a>
@@ -162,9 +163,26 @@
           <svg class="section-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
           <span data-zh="个人简介">About Me</span>
         </h2>
-        <p id="research">
-          <span data-zh="我在西华大学攻读计算机科学与技术硕士学位，师从">I’m a master’s student at Xihua University, advised by </span><a href="https://teacher.xhu.edu.cn/jsj/hgl/list.psp" target="_blank" rel="noopener noreferrer" data-zh="何冠霖博士">Dr. Guanlin He</a><span data-zh="。我研究如何让聚类算法在不同的 CPU 和 GPU 上高效运行，重点关注模糊 c 均值聚类，以及结构化超图聚类中的索引构建。">. I develop parallel algorithms for CPUs and GPUs, focusing on fuzzy c-means clustering and index construction for structural hypergraph clustering.</span>
+        <p>
+          <span data-zh="我是顾天春，目前在西华大学攻读计算机科学与技术硕士学位，师从">I’m Tianchun Gu, a master’s student in Computer Science and Technology at Xihua University, advised by </span><a href="https://teacher.xhu.edu.cn/jsj/hgl/list.psp" target="_blank" rel="noopener noreferrer" data-zh="何冠霖博士">Dr. Guanlin He</a><span data-zh="。我的研究涉及并行算法、异构计算与数据挖掘的交叉领域。">. My research lies at the intersection of parallel algorithms, heterogeneous computing, and data mining.</span>
         </p>
+      </section>
+
+      <section id="research">
+        <h2>
+          <svg class="section-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10.6 7.6 6.4 15.4M13.4 7.6l4.2 7.8M8 18h8"/></svg>
+          <span data-zh="研究方向">Research Interests</span>
+        </h2>
+        <ul class="research-list">
+          <li>
+            <h3 data-zh="并行与异构计算">Parallel &amp; Heterogeneous Computing</h3>
+            <p data-zh="面向 CPU 和 GPU 的并行算法设计、访存优化与性能可移植性。">Parallel algorithm design, memory access optimization, and performance portability across CPUs and GPUs.</p>
+          </li>
+          <li>
+            <h3 data-zh="可扩展聚类算法">Scalable Clustering Algorithms</h3>
+            <p data-zh="模糊 c 均值聚类的并行实现与结构化超图聚类的高效索引构建。">Parallel implementations of fuzzy c-means and efficient index construction for structural hypergraph clustering.</p>
+          </li>
+        </ul>
         <ul class="keywords" aria-label="Technical stack" data-aria-zh="技术栈">
           <li>SYCL / oneAPI</li>
           <li>CUDA</li>

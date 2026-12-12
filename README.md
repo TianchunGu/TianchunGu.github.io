@@ -41,7 +41,7 @@ python tests/check_ui.py chromium webkit firefox
 
 ## 导航与论文
 
-- 导航按个人简介、学术论文、近期动态、教育经历排列。研究方向和技术关键词并入简介，原有 `#research` 地址仍可用。手机端头像和身份信息左右排列，短窗口下侧栏可随正文滚动。
+- 导航按个人简介、研究方向、学术论文、近期动态、教育经历排列。简介概括身份与学术背景，独立的 `#research` 板块分块介绍并行与异构计算、可扩展聚类算法，末尾列出技术关键词。手机端头像和身份信息左右排列，短窗口下侧栏可随正文滚动。
 - 桌面导航的选中背景随当前章节移动。跳转后，目标标题下的分隔线短暂加深。新增论文时保留 `details > .panel-clip > .paper-panel` 结构，让面板按内容高度开合。开启减少动态效果、禁用脚本或浏览器不支持 `::details-content` 时，面板直接展开和收起。
 - [oneFCM](https://tianchungu.github.io/#onefcm) 与 [Joint PIOC](https://tianchungu.github.io/#joint-pioc) 有独立锚点，动态直接链接对应论文。两篇论文的 BibTeX 和双语摘要共用 `<details name="publication-panel">` 分组，整个论文区一次最多展开一项，再次点击即可收起。新增论文也使用同一组名。原生展开不依赖 JavaScript，脚本提供一键复制和旧浏览器互斥兼容。
 - oneFCM [项目记录](https://github.com/TianchunGu/oneFCM#citation)中在线发表日期为 2026-11-21，卷年为 2027。摘要中的加速比仅适用于论文中模糊指数为 2、对比复现基线的平均单次迭代时间。ISPA [项目引用](https://github.com/TianchunGu/Joint-PIOC#citation)使用 `@misc` 标注已录用，正式书目信息确认后再更新。

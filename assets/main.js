@@ -53,12 +53,16 @@
     if (window.scrollY <= 0) return null;
     const edge = parseFloat(getComputedStyle(root).scrollPaddingTop);
     const blocks = document.querySelectorAll(
-      'main h2, #research, .keywords, .venue-mark, .publication h3, .authors, .venue, .paper-ratings, ' +
+      'main h2, #about p, .research-list li, .keywords, ' +
+      '.venue-mark, .publication h3, .authors, .venue, .paper-ratings, ' +
       '.paper-links summary, details[open] .paper-panel, .news-list li, .education-row, footer'
     );
     for (const block of blocks) {
       const { top, bottom } = block.getBoundingClientRect();
-      if (bottom > edge && top < window.innerHeight) return { block, top };
+      if (bottom > edge && top < window.innerHeight) {
+        // Avoid carrying fractional scroll rounding into the next language switch.
+        return { block, top: Math.abs(top - edge) < 1 ? edge : top };
+      }
     }
     return null;
   }
@@ -221,9 +225,9 @@
       if (other.parentElement === panel.parentElement) continue;
       const clip = other.querySelector('.panel-clip');
       if (!clip?.offsetHeight) continue;
-      const observer = new ResizeObserver(() => {
+      const observer = new ResizeObserver(([entry]) => {
         if (panel.open) keepSummaryVisible(summary);
-        if (!panel.open || !clip.offsetHeight) observer.disconnect();
+        if (!panel.open || !entry.contentRect.height) observer.disconnect();
       });
       observer.observe(clip);
     }

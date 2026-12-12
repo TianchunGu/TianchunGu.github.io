@@ -719,7 +719,34 @@ section:target h2 {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* Research keywords */
+/* Research interests */
+.research-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+.research-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: var(--font-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.research-list h3 {
+  font-family: var(--font-sans);
+  font-size: inherit;
+  text-wrap: balance;
+}
+
+.research-list p { margin: 0; }
+
 .keywords {
   list-style: none;
   padding: 0;
@@ -1184,7 +1211,7 @@ footer a:hover {
 }
 
 /* Keep every link reachable when the sidebar is taller than the viewport. */
-@media (min-width: 681px) and (max-height: 680px) {
+@media (min-width: 681px) and (max-height: 720px) {
   .profile { position: static; }
 }
 
@@ -1257,7 +1284,7 @@ footer a:hover {
     margin-top: 12px;
     padding-top: 10px;
   }
-  .section-nav a { padding: 7px 9px; font-size: var(--font-control); }
+  .section-nav a { padding: 7px 5px; font-size: var(--font-control); }
   section { margin-bottom: 24px; }
   h2 { font-size: 21px; margin-bottom: 12px; }
   .keywords { gap: 5px; }
@@ -1289,6 +1316,8 @@ footer a:hover {
 }
 
 @media (max-width: 339px) {
+  .section-nav { margin-inline: -6px; }
+  .section-nav a { padding-inline: 2px; }
   .paper-links :is(a, summary) { gap: 3px; }
   .paper-links .icon { width: 14px; height: 14px; }
   .paper-links { margin-inline: -3px; }
@@ -1297,8 +1326,7 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+    transition: none !important;
     animation-duration: 0.01ms !important;
   }
   .panel-copy:active, .toolbar-pill button:active:not(:disabled):not(.theme-toggle) { transform: none; }
