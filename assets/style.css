@@ -479,119 +479,68 @@ html.theme-ready .language-slider {
   margin: 0 0 12px;
 }
 
-.email a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+.email-copy {
+  display: inline-grid;
+  place-items: center;
   max-width: 100%;
   color: var(--link);
 }
 
-.email a:hover,
-.email a:focus-visible {
+.email-copy:is(:hover, :focus-visible) {
   color: var(--link-hover);
   text-decoration: none;
 }
 
-.email a:hover:not(.is-copied) .email-address {
+.email-copy:hover .email-address {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.email-label {
-  position: relative;
+/* The address keeps the hit area stable while the confirmation takes its place. */
+.email-label,
+.email-success {
+  grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
   min-width: 0;
 }
 
-.email-address {
-  display: inline-block;
-  overflow-wrap: anywhere;
-  transition: opacity 0.24s cubic-bezier(0.4, 0, 0.2, 1) 0.08s;
-}
+.email-address { overflow-wrap: anywhere; }
+.email-label .icon-copy { opacity: 0.45; }
+.email-copy:is(:hover, :focus-visible) .icon-copy { opacity: 0.9; }
 
-.email-feedback {
-  position: absolute;
-  inset: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
+.email-success {
+  color: var(--green);
   font-weight: 500;
-  color: var(--green);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
 }
 
-.email-action {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 13px;
-  height: 13px;
-  flex: 0 0 auto;
-}
+.email-success,
+.email-copy.is-copied .email-label { opacity: 0; }
+.email-copy.is-copied .email-success { opacity: 1; }
 
-.email-action .icon-copy {
-  opacity: 0.45;
-  transform: scale(1);
-  transition: opacity 0.22s ease 0.14s, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
-}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .email-label, .email-copy.is-copied .email-success {
+    transform: translateY(0);
+    transition: opacity 140ms ease-out 90ms, transform 140ms var(--ease-out) 90ms;
+  }
+  .email-success, .email-copy.is-copied .email-label {
+    transition: opacity 90ms ease-in, transform 90ms ease-in;
+  }
+  .email-success { transform: translateY(3px); }
+  .email-copy.is-copied .email-label { transform: translateY(-3px); }
 
-.email a:hover .email-action .icon-copy,
-.email a:focus-visible .email-action .icon-copy {
-  opacity: 0.9;
-  transition-delay: 0s;
-}
-
-.email-action .icon-check {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  color: var(--green);
-  opacity: 0;
-  transition: opacity 0.18s ease;
-}
-
-.email-action .icon-check polyline {
-  stroke-dasharray: 24;
-  stroke-dashoffset: 24;
-  transition: stroke-dashoffset 0s linear 0.2s;
-}
-
-.email a.is-copied .icon-mail {
-  color: var(--green);
-}
-
-.email a.is-copied .email-address {
-  opacity: 0;
-  transition: opacity 0.16s ease;
-}
-
-.email a.is-copied .email-feedback {
-  opacity: 1;
-  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
-}
-
-.email a.is-copied .icon-copy {
-  opacity: 0;
-  transform: scale(0.82);
-  transition: opacity 0.14s ease, transform 0.16s ease;
-}
-
-.email a.is-copied .icon-check {
-  opacity: 1;
-  transition: opacity 0.12s ease 0.08s;
-}
-
-.email a.is-copied .icon-check polyline {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  .email-success polyline {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0s linear 90ms;
+  }
+  .email-copy.is-copied polyline {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 180ms var(--ease-out) 90ms;
+  }
 }
 
 .profile-links {
@@ -1211,7 +1160,7 @@ footer a:hover {
   .profile { top: 32px; }
   .profile h1 { font-size: 26px; }
   .email { font-size: var(--font-control); }
-  .email a { gap: 5px; }
+  .email-label { gap: 5px; }
   .education-row { display: block; }
   .education-row .education-date { text-align: left; margin-top: 4px; }
   .publication {
@@ -1360,9 +1309,9 @@ footer a:hover {
   .profile { display: block; position: static; text-align: left; margin-bottom: 24px; }
   .paper-links summary, .paper-bibtex .paper-panel, .panel-copy, .panel-status { display: none; }
   .publication { break-inside: avoid; }
-  .portrait, .section-nav, .preferences, .site-stats, .email-action, .email-feedback, .email-status { display: none !important; }
+  .portrait, .section-nav, .preferences, .site-stats, .email-label .icon-copy, .email-success, .email-status { display: none !important; }
   .email { align-items: flex-start; }
-  .email-address { opacity: 1 !important; }
+  .email-label { opacity: 1 !important; }
   .chinese-name { display: inline; margin-left: 12px; }
   .profile-links { justify-content: start; }
   a { color: inherit; }

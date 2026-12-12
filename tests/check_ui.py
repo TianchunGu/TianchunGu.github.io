@@ -83,6 +83,28 @@ def check_copy(page):
             assert ("手动复制" if language == "zh" else "Copy manually") in status.text_content()
 
 
+def check_email_feedback(page):
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(PAGE)
+    email = page.locator(".email-copy")
+    email.hover()
+    before = email.bounding_box()
+    email.click()
+    # 悬停时复制图标曾与成功对勾重叠，复查整组切换和自动复位。
+    page.wait_for_function("""() => {
+      const opacity = selector => getComputedStyle(document.querySelector(selector)).opacity;
+      return opacity('.email-success') === '1' && opacity('.email-label') === '0';
+    }""")
+    assert email.evaluate("el => el.matches(':hover')")
+    assert email.bounding_box() == before
+    assert page.locator(".email-feedback").text_content() == "Copied"
+    page.wait_for_function("""() => {
+      const opacity = selector => getComputedStyle(document.querySelector(selector)).opacity;
+      return opacity('.email-label') === '1' && opacity('.email-success') === '0';
+    }""")
+    assert email.bounding_box() == before
+
+
 def check_motion(page):
     page.set_viewport_size({"width": 320, "height": 844})
     page.goto(PAGE)
@@ -175,6 +197,7 @@ with sync_playwright() as playwright:
         page.emulate_media(reduced_motion="no-preference")
         check_reading(page, 320)
         check_copy(page)
+        check_email_feedback(page)
         check_motion(page)
         check_theme_and_icons(page)
         check_navigation(page)
