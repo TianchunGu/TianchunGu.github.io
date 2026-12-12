@@ -18,8 +18,6 @@
   let preferredTheme = read('homepage-theme');
   if (!['light', 'dark'].includes(preferredTheme)) preferredTheme = null;
   let langTransitionTimer = null;
-  let activeThemeTransition = null;
-  let themeFallbackTimer = null;
 
   function updateLanguageSlider() {
     if (!languageSwitch) return;
@@ -56,7 +54,7 @@
     const edge = parseFloat(getComputedStyle(root).scrollPaddingTop);
     const blocks = document.querySelectorAll(
       'main h2, #research, .keywords, .venue-mark, .publication h3, .authors, .venue, .paper-ratings, ' +
-      '.paper-links summary, .paper-panel, .news-list li, .education-row, footer'
+      '.paper-links summary, details[open] .paper-panel, .news-list li, .education-row, footer'
     );
     for (const block of blocks) {
       const { top, bottom } = block.getBoundingClientRect();
@@ -107,132 +105,17 @@
     updateThemeLabel();
   }
 
-  function applyThemeFallback() {
-    clearTimeout(themeFallbackTimer);
-    if (!reducedMotion.matches) {
-      root.classList.add('theme-transitioning');
-      themeFallbackTimer = setTimeout(() => {
-        root.classList.remove('theme-transitioning');
-      }, 760);
-    } else {
-      root.classList.remove('theme-transitioning');
-    }
-    applyTheme();
-  }
-
-  function clearThemeTransition(rec) {
-    if (activeThemeTransition !== rec) return;
-    activeThemeTransition = null;
-    applyTheme();
-    void root.offsetWidth;
-    root.classList.remove('is-theme-vt', 'is-theme-shrink');
-  }
-
   languageButtons.forEach(button => button.addEventListener('click', () => {
     if (language === button.dataset.language) return;
     language = button.dataset.language;
     applyLanguage(true);
   }));
 
-  function handleThemeToggle(clientX, clientY) {
-    const isGoingDark = (preferredTheme || root.dataset.theme) !== 'dark';
-    const nextTheme = isGoingDark ? 'dark' : 'light';
-    preferredTheme = nextTheme;
+  themeButton.addEventListener('click', () => {
+    preferredTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     save('homepage-theme', preferredTheme);
-
-    // Reverse an in-flight ripple smoothly from its current radius instead of
-    // snapping or falling back to a full-page fade.
-    if (activeThemeTransition) {
-      const rec = activeThemeTransition;
-      if (rec.anim && rec.anim.playState !== 'finished') {
-        rec.anim.playbackRate = nextTheme === rec.startedTheme ? 1 : -1;
-        return;
-      }
-      if (!rec.ready) {
-        return;
-      }
-      rec.transition.skipTransition();
-      clearThemeTransition(rec);
-    }
-
-    if (reducedMotion.matches ||
-        typeof document.startViewTransition !== 'function' ||
-        root.classList.contains('theme-transitioning')) {
-      applyThemeFallback();
-      return;
-    }
-
-    const rect = themeButton.getBoundingClientRect();
-    const hasPointerCoords = clientX > 0 || clientY > 0;
-    const x = hasPointerCoords ? clientX : rect.left + rect.width / 2;
-    const y = hasPointerCoords ? clientY : rect.top + rect.height / 2;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    root.classList.add('is-theme-vt');
-    root.classList.toggle('is-theme-shrink', !isGoingDark);
-    let transition;
-    try {
-      transition = document.startViewTransition(() => applyTheme());
-    } catch {
-      root.classList.remove('is-theme-vt', 'is-theme-shrink');
-      applyThemeFallback();
-      return;
-    }
-    const rec = { transition, anim: null, startedTheme: nextTheme, ready: false };
-    activeThemeTransition = rec;
-
-    transition.ready.then(() => {
-      if (activeThemeTransition !== rec) return;
-      rec.ready = true;
-      const clipPath = [
-        `circle(0px at ${x}px ${y}px)`,
-        `circle(${endRadius}px at ${x}px ${y}px)`
-      ];
-      const anim = root.animate(
-        { clipPath: isGoingDark ? clipPath : [...clipPath].reverse() },
-        {
-          duration: 850,
-          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-          fill: 'both',
-          pseudoElement: isGoingDark
-            ? '::view-transition-new(root)'
-            : '::view-transition-old(root)'
-        }
-      );
-      rec.anim = anim;
-      if (preferredTheme !== rec.startedTheme) {
-        anim.playbackRate = -1;
-      }
-      anim.onfinish = () => clearThemeTransition(rec);
-    }).catch(() => {});
-
-    const cleanup = () => clearThemeTransition(rec);
-    transition.finished.then(cleanup, cleanup);
-  }
-
-  themeButton.addEventListener('click', event => {
-    handleThemeToggle(event.clientX, event.clientY);
+    applyTheme();
   });
-
-  // Chromium routes pointer clicks on active view-transition overlays to <html>;
-  // forward clicks inside the theme button bounds so rapid clicks never drop.
-  document.addEventListener('click', event => {
-    if (!activeThemeTransition || themeButton.contains(event.target)) return;
-    const rect = themeButton.getBoundingClientRect();
-    if (
-      event.clientX >= rect.left &&
-      event.clientX <= rect.right &&
-      event.clientY >= rect.top &&
-      event.clientY <= rect.bottom
-    ) {
-      event.preventDefault();
-      event.stopPropagation();
-      handleThemeToggle(event.clientX, event.clientY);
-    }
-  }, true);
 
   systemTheme.addEventListener('change', () => { if (!preferredTheme) applyTheme(); });
   window.addEventListener('resize', updateLanguageSlider, { passive: true });
@@ -321,7 +204,31 @@
     });
   }
 
-  const panels = document.querySelectorAll('details[name="publication-panel"]');
+  const panels = [...document.querySelectorAll('details[name="publication-panel"]')];
+
+  function keepSummaryVisible(summary) {
+    const edge = parseFloat(getComputedStyle(root).scrollPaddingTop);
+    if (summary.getBoundingClientRect().top < edge - 0.5) {
+      summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+
+  function watchCollapsingPanels(panel, summary) {
+    if (reducedMotion.matches || !('ResizeObserver' in window)) return;
+    // A preceding paper can keep shrinking after the native toggle event.
+    for (const other of panels) {
+      if (other === panel) break;
+      if (other.parentElement === panel.parentElement) continue;
+      const clip = other.querySelector('.panel-clip');
+      if (!clip?.offsetHeight) continue;
+      const observer = new ResizeObserver(() => {
+        if (panel.open) keepSummaryVisible(summary);
+        if (!panel.open || !clip.offsetHeight) observer.disconnect();
+      });
+      observer.observe(clip);
+    }
+  }
+
   panels.forEach(panel => {
     const summary = panel.querySelector('summary');
     const button = panel.querySelector('.panel-copy');
@@ -337,10 +244,8 @@
           if (other !== panel) other.open = false;
         });
       }
-      // Closing an earlier paper can move the new summary behind the sticky toolbar.
-      if (summary.getBoundingClientRect().top < parseFloat(getComputedStyle(root).scrollPaddingTop)) {
-        summary.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
+      keepSummaryVisible(summary);
+      watchCollapsingPanels(panel, summary);
     });
 
     if (!source) return;
@@ -359,6 +264,8 @@
     .filter(item => item.section);
 
   function setActiveLink(activeLink) {
+    if (activeLink.hasAttribute('aria-current')) return;
+    activeLink.parentElement.style.setProperty('--nav-index', navLinks.indexOf(activeLink));
     navLinks.forEach(link => {
       const isCurrent = link === activeLink;
       link.classList.toggle('is-active', isCurrent);

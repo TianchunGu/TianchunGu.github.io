@@ -71,14 +71,86 @@ def check_copy(page):
             expected = page.locator("#" + source if source else ".email-address").text_content().strip()
             status = page.locator("details[open] .panel-status" if source else ".email-status")
             page.evaluate("window.denyCopy = false; window.copied = null")
+            width = control.evaluate("el => el.offsetWidth")
             control.click()
             assert page.evaluate("window.copied") == expected
             assert status.text_content().startswith("已复制" if language == "zh" else "Copied")
+            assert control.evaluate("el => el.offsetWidth") == width
             page.evaluate("window.denyCopy = true")
             control.click()
             assert page.evaluate("getSelection().toString().trim()") == expected
             assert "sr-only" not in status.get_attribute("class").split()
             assert ("手动复制" if language == "zh" else "Copy manually") in status.text_content()
+
+
+def check_motion(page):
+    page.set_viewport_size({"width": 320, "height": 844})
+    page.goto(PAGE)
+    first, second = page.locator(".paper-summary summary").all()
+    first.press("Space")
+    # 支持面板动画时，确认内容确实经过中间高度，再等待完全展开。
+    if page.evaluate("getComputedStyle(document.querySelector('.panel-clip')).display === 'block'"):
+        page.wait_for_function("""() => {
+          const clip = document.querySelector('details[open] .panel-clip');
+          return clip.offsetHeight > 0 && clip.offsetHeight < clip.firstElementChild.offsetHeight;
+        }""")
+        page.wait_for_function("""() => {
+          const clip = document.querySelector('details[open] .panel-clip');
+          return clip.offsetHeight >= clip.firstElementChild.offsetHeight;
+        }""")
+    second.evaluate("el => el.scrollIntoView({behavior: 'instant'})")
+    second.press("Enter")
+    switch(page, "zh")
+    page.wait_for_function("""() => [...document.querySelectorAll('#onefcm .panel-clip')]
+        .every(el => !el.offsetHeight)""")
+    assert second.bounding_box()["y"] >= page.locator(".toolbar-pill").evaluate("el => el.getBoundingClientRect().bottom")
+    # 在同一帧内快速开合，最后一次选择应生效。
+    page.evaluate("""() => {
+      const [bib, summary] = document.querySelectorAll('#joint-pioc summary');
+      for (const control of [bib, summary, summary, bib]) control.click();
+    }""")
+    assert page.locator("details[open]").count() == 1
+    assert page.locator("#joint-pioc .paper-bibtex[open]").count() == 1
+
+
+def check_theme_and_icons(page):
+    page.set_viewport_size({"width": 320, "height": 844})
+    page.goto(PAGE)
+    page.wait_for_selector("html.theme-ready")
+    icons = page.locator(".paper-links .icon")
+    assert icons.count() == page.locator(".paper-links a, .paper-links summary").count()
+    assert icons.evaluate_all("""els => els.every(el => el.getAttribute('aria-hidden') === 'true'
+        && el.querySelector('use').getBBox().width > 0)""")
+    theme = page.locator("#theme")
+    initial = page.locator("html").get_attribute("data-theme")
+    theme.press("Space")
+    assert page.locator("html").get_attribute("data-theme") != initial
+    # 在过渡中反向切换，图标和文字应同步，最后一次选择应立即保存。
+    assert page.evaluate("""async () => {
+      await new Promise(requestAnimationFrame);
+      const color = selector => getComputedStyle(document.querySelector(selector)).color;
+      return color('.paper-links a use') === color('.paper-links a span')
+        && color('#theme') === color('.theme-label');
+    }""")
+    theme.press("Enter")
+    assert page.locator("html").get_attribute("data-theme") == initial
+    assert page.evaluate("localStorage.getItem('homepage-theme')") == initial
+
+
+def check_navigation(page):
+    # 高窗口里多个锚点可能共用最后一个滚动位置。
+    page.set_viewport_size({"width": 1440, "height": 1080})
+    page.goto(PAGE)
+    for target in ("news", "education", "joint-pioc", "onefcm", "about"):
+        page.locator(f'a[href="#{target}"]').press("Enter")
+        section = "publications" if target in ("joint-pioc", "onefcm") else target
+        page.wait_for_function("""id => {
+          const nav = document.querySelector('.section-nav');
+          const link = nav.querySelector('[aria-current="true"]');
+          if (link?.hash !== '#' + id) return false;
+          const shift = new DOMMatrix(getComputedStyle(nav, '::before').transform).m42;
+          return Math.abs(shift - (link.offsetTop - nav.firstElementChild.offsetTop)) <= 1;
+        }""", arg=section)
 
 
 with sync_playwright() as playwright:
@@ -103,6 +175,9 @@ with sync_playwright() as playwright:
         page.emulate_media(reduced_motion="no-preference")
         check_reading(page, 320)
         check_copy(page)
+        check_motion(page)
+        check_theme_and_icons(page)
+        check_navigation(page)
         assert not errors, errors
         # 禁用 JavaScript 后仍可使用键盘展开引用和摘要。
         plain = browser.new_page(java_script_enabled=False)

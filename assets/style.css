@@ -20,6 +20,7 @@
   --font-control: 0.8125rem;
   --font-secondary: 0.9375rem;
   --touch-size: 44px;
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
   --font-serif: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", SimSun, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -64,74 +65,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-html.theme-ready body {
-  transition: background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* Interpolate each palette color once. All nested text and SVGs inherit the same frame. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --toolbar-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --heading { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --link { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --link-hover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --line-strong { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --tag { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --green { syntax: "<color>"; inherits: true; initial-value: transparent; }
 
-/* Smooth page-wide Dark/Light ripple via View Transitions API */
-::view-transition-image-pair(root) {
-  isolation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
-}
-
-/* Dark -> Light: shrink the old dark layer back into the toggle button */
-:root.is-theme-shrink::view-transition-old(root) {
-  z-index: 9999;
-}
-
-:root.is-theme-shrink::view-transition-new(root) {
-  z-index: 1;
-}
-
-/* Keep the toolbar's live new image above the page ripple in both directions. */
-html.is-theme-vt .toolbar-pill {
-  view-transition-name: theme-toolbar;
-}
-
-::view-transition-group(theme-toolbar) {
-  animation: none;
-  z-index: 1;
-}
-
-::view-transition-old(theme-toolbar) {
-  display: none;
-}
-
-::view-transition-new(theme-toolbar) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html.is-theme-vt *:not(.within-part),
-html.is-theme-vt *::before,
-html.is-theme-vt *::after {
-  transition: none !important;
-}
-
-/* Fallback smooth theme transition for browsers without View Transitions API */
-html.theme-transitioning *:not(.within-part),
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition:
-    background-color 0.72s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.72s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.72s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.72s cubic-bezier(0.4, 0, 0.2, 1),
-    fill 0.72s cubic-bezier(0.4, 0, 0.2, 1),
-    stroke 0.72s cubic-bezier(0.4, 0, 0.2, 1) !important;
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-ready {
+    transition-property: --bg, --surface, --toolbar-bg, --text, --heading, --link,
+      --link-hover, --muted, --line, --line-strong, --soft, --tag, --green;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
 }
 
 /* Keep text in place while the language changes. */
@@ -150,7 +105,6 @@ a {
   color: var(--link);
   text-decoration: none;
   text-underline-offset: 4px;
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
 a:hover {
@@ -257,6 +211,7 @@ p { margin-bottom: 14px; }
   background: var(--toolbar-bg);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-pill);
+  transition: box-shadow 200ms ease;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   font-family: var(--font-sans);
@@ -295,8 +250,7 @@ html.theme-ready .language-slider {
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease,
-    box-shadow 0.3s ease,
+    box-shadow 200ms ease,
     opacity 0.2s ease;
 }
 
@@ -306,7 +260,7 @@ html.theme-ready .language-slider {
   color: var(--muted);
   cursor: pointer;
   border-radius: 999px;
-  transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, transform 0.16s ease;
+  transition: transform 160ms ease;
 }
 
 .toolbar-pill button:hover:not(:disabled) {
@@ -343,6 +297,8 @@ html.theme-ready .language-slider {
 }
 
 .theme-toggle {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -350,9 +306,22 @@ html.theme-ready .language-slider {
   font-weight: 500;
 }
 
-.theme-toggle:hover:not(:disabled) {
-  background: var(--tag);
+/* Confine the reversible reveal to the button so it never cuts through text. */
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--soft);
+  clip-path: circle(0% at 16px 50%);
 }
+
+:root[data-theme="dark"] .theme-toggle::before {
+  clip-path: circle(100% at 16px 50%);
+}
+
+.theme-toggle:hover:not(:disabled) { background: var(--tag); }
 
 /* Theme Toggles / Within — Alfie Jones (MIT). Adapted to data-theme. */
 .theme-icon-wrap {
@@ -398,8 +367,11 @@ html.theme-ready .language-slider {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html.theme-ready .theme-toggle::before {
+    transition: clip-path 240ms var(--ease-out);
+  }
   html.theme-ready .within-part {
-    transition: transform 650ms cubic-bezier(0, 0, 0, 1.25);
+    transition: transform 260ms var(--ease-out);
   }
 }
 
@@ -438,6 +410,7 @@ html.theme-ready .language-slider {
   background: var(--bg);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-avatar);
+  transition: box-shadow 200ms ease;
 }
 
 .profile h1 {
@@ -513,11 +486,6 @@ html.theme-ready .language-slider {
   gap: 6px;
   max-width: 100%;
   color: var(--link);
-  transition: color 0.25s ease;
-}
-
-.email a .icon-mail {
-  transition: color 0.28s ease;
 }
 
 .email a:hover,
@@ -598,7 +566,6 @@ html.theme-ready .language-slider {
 
 .email a.is-copied .icon-mail {
   color: var(--green);
-  transition-duration: 0.2s;
 }
 
 .email a.is-copied .email-address {
@@ -660,11 +627,12 @@ html.theme-ready .language-slider {
 }
 
 .section-nav {
+  --nav-gap: 3px;
   border-top: 1px solid var(--line);
   padding-top: 16px;
   margin-top: 22px;
   display: grid;
-  gap: 3px;
+  gap: var(--nav-gap);
   font-size: 14px;
 }
 
@@ -674,7 +642,6 @@ html.theme-ready .language-slider {
   border-radius: 8px;
   color: var(--muted);
   font-weight: 500;
-  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .section-nav a:hover {
@@ -689,6 +656,26 @@ html.theme-ready .language-slider {
   font-weight: 600;
 }
 
+/* A single highlight follows the active row. Wrapped mobile links keep their own background. */
+@media (min-width: 681px) {
+  .section-nav {
+    grid-auto-rows: 1fr;
+    isolation: isolate;
+  }
+  .section-nav a:first-child,
+  .section-nav::before { grid-area: 1 / 1; }
+  .section-nav::before {
+    content: "";
+    pointer-events: none;
+    z-index: -1;
+    background: var(--soft);
+    border-radius: 8px;
+    transform: translateY(calc(var(--nav-index, 0) * (100% + var(--nav-gap))));
+  }
+  html.theme-ready .section-nav::before { transition: transform 200ms var(--ease-out); }
+  .section-nav a.is-active { background: transparent; }
+}
+
 /* Main column */
 main {
   min-width: 0;
@@ -701,6 +688,15 @@ section {
 
 section:target h2 {
   color: var(--link);
+}
+
+/* Several section links can land at the same scroll position near the footer. */
+@media (prefers-reduced-motion: no-preference) {
+  section:target h2 { animation: section-arrival 1.2s ease-out; }
+  @keyframes section-arrival {
+    0%, 35% { border-color: var(--link); }
+    100% { border-color: var(--line); }
+  }
 }
 
 #about p {
@@ -935,7 +931,47 @@ section:target h2 {
 /* Keep both summaries in the action row and place the open panel below it. */
 .paper-links details { display: contents; }
 .paper-links details::details-content { display: contents; }
+.panel-clip { display: contents; }
 .paper-links details:not([open]) .paper-panel { display: none; }
+
+/* Keep native disclosure and mutual exclusion. Only the content row changes height. */
+@supports selector(details::details-content) {
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .paper-links details::details-content {
+      display: grid;
+      order: 1;
+      flex: 0 0 100%;
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 0fr;
+      content-visibility: visible;
+      visibility: hidden;
+      opacity: 0;
+      transition: grid-template-rows 220ms var(--ease-out), opacity 150ms ease, visibility 0s linear 220ms;
+    }
+
+    .paper-links details[open]::details-content {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+
+    .panel-clip {
+      display: block;
+      min-height: 0;
+      overflow: clip;
+    }
+    .paper-links details:not([open]) .paper-panel { display: block; pointer-events: none; }
+    .paper-links details:not([open]) .panel-copy { visibility: hidden; }
+
+    /* When switching within a paper, reserve the outgoing height below the new panel. */
+    .paper-links:has(details[open]) details:not([open])::details-content {
+      order: 2;
+      transition-property: grid-template-rows;
+    }
+  }
+}
 
 .paper-links a,
 .paper-links summary {
@@ -955,19 +991,44 @@ section:target h2 {
 
 .paper-links summary::-webkit-details-marker { display: none; }
 
-.paper-links summary::before {
-  content: "+";
-  font-size: 16px;
-  width: 0.65em;
-  text-align: center;
+.paper-links .icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.paper-links details[open] summary::before { content: "−"; }
+.paper-links summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: scaleY(1) translateY(-1.5px) rotate(45deg);
+  transition: transform 180ms var(--ease-out);
+}
 
-.paper-links summary:hover span,
-.paper-links details[open] summary span {
+.paper-links details[open] summary::after {
+  transform: scaleY(-1) translateY(-1.5px) rotate(45deg);
+}
+
+.paper-links details[open] summary,
+.paper-links summary:hover { color: var(--link-hover); }
+
+.paper-links a,
+.paper-links summary span {
   text-decoration: underline;
+  text-decoration-color: transparent;
   text-underline-offset: 4px;
+  transition: text-decoration-color 140ms ease;
+}
+
+@media (hover: hover) {
+  .paper-links a:hover,
+  .paper-links summary:hover span { text-decoration-color: currentColor; }
 }
 
 .paper-panel {
@@ -994,6 +1055,7 @@ section:target h2 {
 }
 
 .panel-copy {
+  min-width: 5.5em;
   min-height: 32px;
   border: 1px solid var(--line-strong);
   background: var(--bg);
@@ -1003,7 +1065,10 @@ section:target h2 {
   font-size: var(--font-caption);
   font-weight: 500;
   cursor: pointer;
+  transition: transform 120ms var(--ease-out);
 }
+
+.panel-copy:active { transform: scale(0.96); }
 
 .email-status:not(.sr-only),
 .panel-status:not(.sr-only) {
@@ -1014,11 +1079,15 @@ section:target h2 {
 
 .panel-status:not(.sr-only) { padding-inline: 14px; }
 
-.panel-copy.is-copied { color: var(--green); }
-
 .panel-copy:hover {
   border-color: var(--link);
   color: var(--link);
+}
+
+.panel-copy.is-copied {
+  color: var(--green);
+  border-color: currentColor;
+  transition: color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
 }
 
 .publication-body {
@@ -1174,11 +1243,11 @@ footer a:hover {
 @media (max-width: 680px), (any-pointer: coarse) {
   .toolbar-pill { padding-block: 2px; }
   .toolbar-pill button,
-  .section-nav a,
-  .panel-copy {
+  .section-nav a {
     min-height: var(--touch-size);
     min-width: var(--touch-size);
   }
+  .panel-copy { min-height: var(--touch-size); }
   .paper-links :is(a, summary) { min-width: var(--touch-size); }
   .section-nav a { display: flex; align-items: center; justify-content: center; }
   .publication-body { --action-height: var(--touch-size); }
@@ -1263,18 +1332,27 @@ footer a:hover {
   .section-nav a { padding-inline: 4px; font-size: var(--font-caption); }
   .keywords li { padding-inline: 4px; }
   .publication-body { --action-gap: 8px; }
+  .paper-links :is(a, summary) { gap: 4px; }
   /* Allow ratings to wrap without a leading separator on the next line. */
   .paper-ratings { column-gap: 10px; }
   .venue-type + li::before { margin-inline: 0 10px; }
   .paper-ratings li:not(.venue-type) + li::before { content: none; }
 }
 
+@media (max-width: 339px) {
+  .paper-links :is(a, summary) { gap: 3px; }
+  .paper-links .icon { width: 14px; height: 14px; }
+  .paper-links { margin-inline: -3px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
   }
+  .panel-copy:active, .toolbar-pill button:active:not(:disabled):not(.theme-toggle) { transform: none; }
 }
 
 @media print {
