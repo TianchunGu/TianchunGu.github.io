@@ -314,31 +314,46 @@
     });
   }
 
-  // BibTeX drawer & one-click copy.
-  document.querySelectorAll('.bibtex-toggle').forEach(toggle => {
-    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
-    if (!panel) return;
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      panel.hidden = expanded;
-    });
-  });
-
-  document.querySelectorAll('.bibtex-copy').forEach(copyBtn => {
-    const labelSpan = copyBtn.querySelector('span');
-    let resetTimer = null;
-    copyBtn.addEventListener('click', async () => {
-      const codeEl = document.getElementById(copyBtn.dataset.copyTarget);
-      if (!codeEl) return;
-      const ok = await copyText(codeEl.textContent.trim());
-      if (!ok) return;
-      if (labelSpan) labelSpan.textContent = language === 'zh' ? '已复制' : 'Copied';
+  const panels = document.querySelectorAll('details[name="publication-panel"]');
+  panels.forEach(panel => {
+    const summary = panel.querySelector('summary');
+    const button = panel.querySelector('.panel-copy');
+    const source = document.getElementById(button.dataset.copyTarget);
+    const label = button.querySelector('span');
+    let resetTimer;
+    const resetLabel = () => {
       clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        if (labelSpan) labelSpan.textContent = language === 'zh' ? '复制' : 'Copy';
-      }, 1600);
+      label.textContent = language === 'zh' ? label.dataset.zh : english.get(label);
+    };
+
+    panel.addEventListener('toggle', () => {
+      if (!panel.open) {
+        resetLabel();
+        return;
+      }
+      // Older browsers ignore the exclusive group on <details name="…">.
+      if (!('name' in panel)) {
+        panels.forEach(other => {
+          if (other !== panel) other.open = false;
+        });
+      }
+      // Closing an earlier paper can move the new summary behind the sticky toolbar.
+      if (summary.getBoundingClientRect().top < parseFloat(getComputedStyle(root).scrollPaddingTop)) {
+        summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
+
+    if (!source) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (!await copyText(source.textContent.trim())) {
+        selectNodeText(source);
+        return;
+      }
+      if (!panel.open) return;
+      label.textContent = language === 'zh' ? '已复制' : 'Copied';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(resetLabel, 1600);
     });
   });
 

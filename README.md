@@ -19,7 +19,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - `index.html`：简介、论文、动态和教育经历。英文为默认正文，`data-zh` 为中文译文，`data-aria-zh` 为中文辅助标签。带 `data-zh` 的元素只放纯文本，链接等子元素应单独标记，避免切换语言时丢失结构。
 - 页面头部包含 canonical、Open Graph、Twitter 卡片与 JSON-LD。修改身份、论文或域名时同步核对结构化数据和链接。分享封面为 `assets/share.png`（1200 × 630），使用主页头像、中英文姓名和研究方向。
 - `assets/style.css`：配色、字体、布局、移动端与打印样式。
-- `assets/main.js`：中英文切换、主题偏好、邮箱一键复制与 BibTeX 展开复制。English / 中文在页面顶部的固定工具栏中并列显示，滚动及短窗口中仍可见，当前语言通过高亮和 `aria-pressed` 标识；每次打开或刷新页面默认英文，语言选择仅对本次页面访问有效，主题偏好仍保存在本地。
+- `assets/main.js`：中英文切换、主题偏好、邮箱、BibTeX 与摘要的一键复制。English / 中文在页面顶部的固定工具栏中并列显示，滚动及短窗口中仍可见，当前语言通过高亮和 `aria-pressed` 标识；每次打开或刷新页面默认英文，语言选择仅对本次页面访问有效，主题偏好仍保存在本地。
 - `assets/analytics.js`：生产域名限制与 Vercount 计数脚本加载。
 - `favicon.ico`、`assets/favicon-32.png`：浏览器标签图标，均由同一张绿色头像生成；ICO 内含 16、32、48 像素版本。`assets/apple-touch-icon.png` 为 180 像素的 Apple 收藏/主屏幕图标。替换头像时同步重新生成，HTML 图标 URL 的版本参数用于更新缓存。
 - `assets/avatar.jpg`：用户指定的绿色卡通头像，直接复制自本机原图，页面以圆形展示。替换此文件即可更新头像。
@@ -30,9 +30,9 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ## 导航与论文
 
 - 导航按个人简介、学术论文、近期动态、教育经历排列。研究方向和技术关键词并入简介，原有 `#research` 地址仍可用。手机端头像和身份信息左右排列，短窗口下侧栏可随正文滚动。
-- [oneFCM](https://tianchungu.github.io/#onefcm) 与 [Joint PIOC](https://tianchungu.github.io/#joint-pioc) 有独立锚点，动态直接链接对应论文。两篇论文均提供双语研究摘要。使用原生 `details`，禁用 JavaScript 也可以展开。
+- [oneFCM](https://tianchungu.github.io/#onefcm) 与 [Joint PIOC](https://tianchungu.github.io/#joint-pioc) 有独立锚点，动态直接链接对应论文。两篇论文的 BibTeX 和双语摘要共用 `<details name="publication-panel">` 分组，整个论文区一次最多展开一项，再次点击即可收起。新增论文也使用同一组名。原生展开不依赖 JavaScript，脚本提供一键复制和旧浏览器互斥兼容。
 - oneFCM [项目记录](https://github.com/TianchunGu/oneFCM#citation)中在线发表日期为 2026-11-21，卷年为 2027。摘要中的加速比仅适用于论文中模糊指数为 2、对比复现基线的平均单次迭代时间。ISPA [项目引用](https://github.com/TianchunGu/Joint-PIOC#citation)使用 `@misc` 标注已录用，正式书目信息确认后再更新。
-- 验证导航时覆盖 390 × 844 手机视口和 1440 × 1080 以上桌面视口。检查语言切换、论文锚点、展开摘要和 BibTeX 后的高亮，尤其是多个锚点都只能滚动到页面底部的情况。
+- 验证导航时覆盖 390 × 844 手机视口和 1440 × 1080 以上桌面视口。检查同篇及跨论文切换时旧面板是否收起、复制内容是否正确，并核对语言切换、论文锚点和展开后的导航高亮，尤其是多个锚点都只能滚动到页面底部的情况。
 
 ## 主题切换动效
 

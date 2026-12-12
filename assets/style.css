@@ -942,69 +942,62 @@ section:target h2 {
 
 .rating:hover { color: var(--link); }
 
-/* Let the native summary share the action row and expand across the full column. */
 .paper-links {
-  float: left;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--action-gap);
-  margin-right: var(--action-gap);
+  column-gap: var(--action-gap);
 }
 
+/* Keep both summaries in the action row and place the open panel below it. */
+.paper-links details { display: contents; }
+.paper-links details::details-content { display: contents; }
+.paper-links details:not([open]) .paper-panel { display: none; }
+
 .paper-links a,
-.paper-links button:not([hidden]),
-.paper-summary summary {
+.paper-links summary {
   display: flex;
   align-items: center;
   gap: 6px;
   min-height: var(--action-height);
-  padding: 0;
-  background: none;
-  border: 0;
   color: var(--link);
   font: 500 13px/1.45 var(--font-sans);
   cursor: pointer;
 }
 
-.paper-links button:hover,
-.paper-links button[aria-expanded="true"],
-.paper-summary summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.paper-summary summary {
-  width: fit-content;
+.paper-links summary {
   list-style: none;
   white-space: nowrap;
 }
 
-.paper-summary summary::-webkit-details-marker { display: none; }
+.paper-links summary::-webkit-details-marker { display: none; }
 
-.paper-summary summary::before {
+.paper-links summary::before {
   content: "+";
   font-size: 16px;
+  width: 0.65em;
+  text-align: center;
 }
 
-.paper-summary[open] summary::before { content: "−"; }
+.paper-links details[open] summary::before { content: "−"; }
 
-.paper-summary p {
-  margin: 8px 0 0;
-  padding-left: 15px;
-  border-left: 2px solid var(--line-strong);
-  font-size: 15px;
-  line-height: 1.65;
+.paper-links summary:hover span,
+.paper-links details[open] summary span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.bibtex-panel {
-  margin-top: 12px;
+.paper-panel {
+  order: 1;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin-top: 8px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  overflow: hidden;
+  color: var(--text);
 }
 
-.bibtex-header {
+.panel-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1016,7 +1009,7 @@ section:target h2 {
   color: var(--muted);
 }
 
-.bibtex-copy {
+.panel-copy {
   min-height: 32px;
   border: 1px solid var(--line-strong);
   background: var(--bg);
@@ -1028,7 +1021,7 @@ section:target h2 {
   cursor: pointer;
 }
 
-.bibtex-copy:hover {
+.panel-copy:hover {
   border-color: var(--link);
   color: var(--link);
 }
@@ -1039,15 +1032,22 @@ section:target h2 {
   min-width: 0;
 }
 
-.bibtex-panel pre {
+.paper-panel :is(p, pre) {
   margin: 0;
   padding: 11px 14px;
+  overflow-wrap: anywhere;
+}
+
+.paper-panel p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.paper-panel pre {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.55;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: var(--text);
 }
 
 /* Education */
@@ -1237,7 +1237,7 @@ footer a:hover {
   .keywords { gap: 5px; }
   .keywords li { padding: 3px 6px; }
   .publication-body { --action-gap: 14px; --action-height: 40px; }
-  .bibtex-copy { min-height: 40px; }
+  .panel-copy { min-height: 40px; }
   .paper-ratings { font-size: 11.5px; }
   .paper-ratings li:not(.venue-type) + li::before { margin-inline: 5px; }
   .news-list li {
@@ -1274,9 +1274,9 @@ footer a:hover {
 @media print {
   .page { display: block; padding: 0; }
   .profile { display: block; position: static; text-align: left; margin-bottom: 24px; }
-  .paper-summary:not([open]) { display: none; }
+  .paper-links summary, .paper-bibtex .paper-panel, .panel-copy { display: none; }
   .publication { break-inside: avoid; }
-  .portrait, .section-nav, .preferences, .site-stats, .bibtex-toggle, .bibtex-panel, .email-action, .email-feedback, .email-status { display: none !important; }
+  .portrait, .section-nav, .preferences, .site-stats, .email-action, .email-feedback, .email-status { display: none !important; }
   .email { justify-content: flex-start; }
   .email-address { opacity: 1 !important; }
   .chinese-name { display: inline; margin-left: 12px; }

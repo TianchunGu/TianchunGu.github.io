@@ -63,8 +63,8 @@
   <link rel="icon" href="favicon.ico?v=avatar-1" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon-32.png?v=avatar-1" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=avatar-1" sizes="180x180">
-  <link rel="stylesheet" href="assets/style.css?v=20261212-publications-1">
-  <script src="assets/main.js?v=20261212-profile-1" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261212-panels-1">
+  <script src="assets/main.js?v=20261212-panels-1" defer></script>
   <script src="assets/analytics.js" defer></script>
 </head>
 <body>
@@ -183,21 +183,14 @@
                 <svg class="icon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                 <span data-zh="代码">Code</span>
               </a>
-              <button type="button" class="bibtex-toggle" aria-label="BibTeX · oneFCM" aria-expanded="false" aria-controls="bibtex-onefcm" hidden>
-                <svg class="icon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
-                <span>BibTeX</span>
-              </button>
-            </div>
-            <details class="paper-summary">
-              <summary aria-label="Summary · oneFCM" data-aria-zh="摘要 · oneFCM" data-zh="摘要">Summary</summary>
-              <p data-zh="oneFCM 用同一套 SYCL/oneAPI 代码在 CPU 和 GPU 上实现模糊 c 均值聚类。迭代数据保留在计算设备上，聚类中心通过分层归约更新，隶属度更新则复用片上数据。模糊指数为 2 时，相比复现的已发表基线，平均单次迭代在测试 CPU 上加速约 5–56 倍，在测试 GPU 上加速约 11–160 倍。">oneFCM runs fuzzy c-means on CPUs and GPUs from a single SYCL/oneAPI codebase. It keeps data on the device across iterations, uses hierarchical reductions to update cluster centers and reuses on-chip data to update memberships. With the fuzzifier set to 2, average iterations were about 5–56× faster on the tested CPU and 11–160× faster on the tested GPU than in our reproductions of published baselines.</p>
-            </details>
-            <div id="bibtex-onefcm" class="bibtex-panel" hidden>
-              <div class="bibtex-header">
-                <span>BibTeX</span>
-                <button type="button" class="bibtex-copy" data-copy-target="bibtex-code-onefcm"><span data-zh="复制">Copy</span></button>
-              </div>
-              <pre id="bibtex-code-onefcm" lang="en"><code>@article{gu2027onefcm,
+              <details class="paper-bibtex" name="publication-panel">
+                <summary aria-label="BibTeX · oneFCM"><span>BibTeX</span></summary>
+                <div class="paper-panel">
+                  <div class="panel-header">
+                    <span>BibTeX</span>
+                    <button type="button" class="panel-copy" data-copy-target="bibtex-code-onefcm" hidden><span data-zh="复制">Copy</span></button>
+                  </div>
+                  <pre id="bibtex-code-onefcm" lang="en"><code>@article{gu2027onefcm,
   author  = {Gu, Tianchun and He, Guanlin},
   title   = {{oneFCM}: An efficient and portable {SYCL/oneAPI} implementation of fuzzy {$c$}-means clustering},
   journal = {Future Generation Computer Systems},
@@ -206,6 +199,18 @@
   year    = {2027},
   doi     = {10.1016/j.future.2026.108936}
 }</code></pre>
+                </div>
+              </details>
+              <details class="paper-summary" name="publication-panel">
+                <summary aria-label="Summary · oneFCM" data-aria-zh="摘要 · oneFCM"><span data-zh="摘要">Summary</span></summary>
+                <div class="paper-panel">
+                  <div class="panel-header">
+                    <span data-zh="摘要">Summary</span>
+                    <button type="button" class="panel-copy" data-copy-target="summary-text-onefcm" hidden><span data-zh="复制">Copy</span></button>
+                  </div>
+                  <p id="summary-text-onefcm" data-zh="oneFCM 用同一套 SYCL/oneAPI 代码在 CPU 和 GPU 上实现模糊 c 均值聚类。迭代数据保留在计算设备上，聚类中心通过分层归约更新，隶属度更新则复用片上数据。模糊指数为 2 时，相比复现的已发表基线，平均单次迭代在测试 CPU 上加速约 5–56 倍，在测试 GPU 上加速约 11–160 倍。">oneFCM runs fuzzy c-means on CPUs and GPUs from a single SYCL/oneAPI codebase. It keeps data on the device across iterations, uses hierarchical reductions to update cluster centers and reuses on-chip data to update memberships. With the fuzzifier set to 2, average iterations were about 5–56× faster on the tested CPU and 11–160× faster on the tested GPU than in our reproductions of published baselines.</p>
+                </div>
+              </details>
             </div>
           </div>
         </article>
@@ -224,26 +229,31 @@
                 <svg class="icon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                 <span data-zh="代码">Code</span>
               </a>
-              <button type="button" class="bibtex-toggle" aria-label="BibTeX · Joint-PIOC" aria-expanded="false" aria-controls="bibtex-joint-pioc" hidden>
-                <svg class="icon" viewBox="0 0 24 24" width="13.5" height="13.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
-                <span>BibTeX</span>
-              </button>
-            </div>
-            <details class="paper-summary">
-              <summary aria-label="Summary · Joint-PIOC" data-aria-zh="摘要 · Joint-PIOC" data-zh="摘要">Summary</summary>
-              <p data-zh="构建 HSCAN 的轻量级相似度桶索引（LSBI）时，每对相邻超边在遍历中出现的次数恰好等于它们的共享顶点数。Joint PIOC 利用这一关系，在识别超边对的同时计算重叠大小，省去原始超边对键的存储和排序。我们在 7 个数据集、3 款 CPU 和 3 款 GPU 上评估了这套 SYCL 实现。">To build HSCAN’s Lightweight Similarity Bucket Index (LSBI), Joint PIOC counts how often each pair of hyperedges occurs during traversal. Each shared vertex contributes one occurrence, so the count gives the exact overlap without storing and sorting raw pair keys. We evaluated the SYCL implementation on seven datasets across three CPUs and three GPUs.</p>
-            </details>
-            <div id="bibtex-joint-pioc" class="bibtex-panel" hidden>
-              <div class="bibtex-header">
-                <span>BibTeX</span>
-                <button type="button" class="bibtex-copy" data-copy-target="bibtex-code-joint-pioc"><span data-zh="复制">Copy</span></button>
-              </div>
-              <pre id="bibtex-code-joint-pioc" lang="en"><code>@misc{gu2026jointpioc,
+              <details class="paper-bibtex" name="publication-panel">
+                <summary aria-label="BibTeX · Joint-PIOC"><span>BibTeX</span></summary>
+                <div class="paper-panel">
+                  <div class="panel-header">
+                    <span>BibTeX</span>
+                    <button type="button" class="panel-copy" data-copy-target="bibtex-code-joint-pioc" hidden><span data-zh="复制">Copy</span></button>
+                  </div>
+                  <pre id="bibtex-code-joint-pioc" lang="en"><code>@misc{gu2026jointpioc,
   author       = {Gu, Tianchun and He, Guanlin},
   title        = {Accelerating {LSBI} Construction with Parallel Joint Computation for Structural Hypergraph Clustering},
   year         = {2026},
   howpublished = {Accepted as a Full Regular Paper at IEEE ISPA 2026}
 }</code></pre>
+                </div>
+              </details>
+              <details class="paper-summary" name="publication-panel">
+                <summary aria-label="Summary · Joint-PIOC" data-aria-zh="摘要 · Joint-PIOC"><span data-zh="摘要">Summary</span></summary>
+                <div class="paper-panel">
+                  <div class="panel-header">
+                    <span data-zh="摘要">Summary</span>
+                    <button type="button" class="panel-copy" data-copy-target="summary-text-joint-pioc" hidden><span data-zh="复制">Copy</span></button>
+                  </div>
+                  <p id="summary-text-joint-pioc" data-zh="构建 HSCAN 的轻量级相似度桶索引（LSBI）时，每对相邻超边在遍历中出现的次数恰好等于它们的共享顶点数。Joint PIOC 利用这一关系，在识别超边对的同时计算重叠大小，省去原始超边对键的存储和排序。我们在 7 个数据集、3 款 CPU 和 3 款 GPU 上评估了这套 SYCL 实现。">To build HSCAN’s Lightweight Similarity Bucket Index (LSBI), Joint PIOC counts how often each pair of hyperedges occurs during traversal. Each shared vertex contributes one occurrence, so the count gives the exact overlap without storing and sorting raw pair keys. We evaluated the SYCL implementation on seven datasets across three CPUs and three GPUs.</p>
+                </div>
+              </details>
             </div>
           </div>
         </article>
