@@ -41,7 +41,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ## 论文、导师与评级入口
 
-- Publications 按标题、作者、书目信息、评级、资源入口依次展示；评级与可操作的 Paper / Code 链接分行，省去重复标题的简介与 Journal / Conference 类型标签。窄屏将会刊及年份移到正文上方，为长标题保留完整宽度。
+- Publications 的会刊标识展示简称、年份和论文类型。FGCS 标为 Journal（期刊），ISPA 标为 Conference（会议）。窄屏将标识移到标题上方。论文类型与录用状态分别展示，评级与 Paper / Code 链接分行。
 - 论文对应代码统一放在 Publications 的 Code 链接下，省去重复的独立 Open Source 栏目。Paper 指向 DOI 落地页，不表示直接提供 PDF；ISPA 尚未核实论文访问地址，仅展示 Code，并保留 Accepted 状态。
 - oneFCM：<https://github.com/TianchunGu/oneFCM>。
 - ISPA / Joint-PIOC：<https://github.com/TianchunGu/Joint-PIOC>，与当前稿件脚注及公开仓库标题核对一致。
